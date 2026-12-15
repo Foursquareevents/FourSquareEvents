@@ -3,317 +3,469 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FOUR SQUARE EVENTS | Event Management System</title>
+<title>Four Square Events | Event & Quotation App</title>
 <style>
   :root {
-    --bg: #0a0a0c; --panel: #131317; --panel-2: #1a1a20;
-    --gold: #d8b56d; --gold-dark: #9e7d3b;
-    --text: #f5f2eb; --muted: #9e988c; --line: #2d2922;
-    --green: #2ecc71; --red: #e74c3c; --orange: #f39c12;
+    --bg: #0b0b0e;
+    --card: #15151a;
+    --card-2: #1e1e25;
+    --gold: #d8b56d;
+    --gold-dim: #9a7b3c;
+    --text: #f5f2eb;
+    --muted: #a19b8e;
+    --line: #2e2a22;
+    --green: #2ecc71;
+    --red: #e74c3c;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.5; overflow-x: hidden; }
-  button, input, select, textarea { font-family: inherit; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    line-height: 1.5;
+    padding-bottom: 50px;
+  }
+  header {
+    background: #111115;
+    border-bottom: 1px solid var(--line);
+    padding: 14px 18px;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+  }
+  .logo-box {
+    width: 34px; height: 34px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 3px;
+    padding: 5px; border: 1.5px solid var(--gold); border-radius: 8px;
+  }
+  .logo-box span { background: var(--gold); border-radius: 1.5px; }
+  .logo-box span:nth-child(2), .logo-box span:nth-child(3) {
+    background: transparent; border: 1px solid var(--gold);
+  }
+  .brand h1 { font-size: 16px; color: var(--gold); letter-spacing: 1.2px; }
+  .nav-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+  .tab-btn {
+    background: var(--card-2);
+    color: var(--muted);
+    border: 1px solid var(--line);
+    padding: 7px 12px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .tab-btn.active {
+    background: var(--gold);
+    color: #141008;
+    border-color: var(--gold);
+  }
 
-  #appShell { display: flex; min-height: 100vh; }
-  .sidebar { position: fixed; top: 0; left: 0; bottom: 0; width: 250px; background: var(--panel); border-right: 1px solid var(--line); display: flex; flex-direction: column; z-index: 100; transition: transform 0.25s ease; }
-  .brand-box { padding: 18px 20px; border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 12px; }
-  .brand-mini { width: 36px; height: 36px; display: grid; grid-template-columns: 1fr 1fr; gap: 2px; padding: 5px; border: 1.5px solid var(--gold); border-radius: 8px; flex-shrink: 0; }
-  .brand-mini span { background: var(--gold); border-radius: 1.5px; }
-  .brand-mini span:nth-child(2), .brand-mini span:nth-child(3) { background: transparent; border: 1px solid var(--gold); }
-  .brand-title { font-weight: 800; font-size: 14px; color: var(--gold); letter-spacing: 1px; }
-  .brand-sub { font-size: 11px; color: var(--muted); }
+  .container { max-width: 1050px; margin: 0 auto; padding: 20px 16px; }
+  .section-title { font-size: 19px; color: var(--gold); margin-bottom: 6px; }
+  .section-sub { font-size: 13px; color: var(--muted); margin-bottom: 18px; }
 
-  .nav-list { flex: 1; overflow-y: auto; padding: 12px 10px; }
-  .nav-item { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 10px; color: var(--muted); font-size: 13.5px; font-weight: 500; cursor: pointer; margin-bottom: 4px; }
-  .nav-item:hover { background: var(--panel-2); color: var(--text); }
-  .nav-item.active { background: rgba(216,181,109,0.14); color: var(--gold); font-weight: 700; border-left: 3px solid var(--gold); }
+  /* 5 Event Cards */
+  .event-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 14px;
+  }
+  .event-card {
+    background: linear-gradient(145deg, #18181f, #111116);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 22px 16px;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.15s, border-color 0.15s;
+  }
+  .event-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--gold);
+  }
+  .event-icon { font-size: 30px; margin-bottom: 10px; }
+  .event-name { font-size: 15px; font-weight: 700; color: var(--gold); }
+  .event-desc { font-size: 12px; color: var(--muted); margin-top: 4px; }
 
-  .main-wrap { flex: 1; margin-left: 250px; min-height: 100vh; display: flex; flex-direction: column; }
-  .topbar { position: sticky; top: 0; z-index: 50; background: rgba(10,10,12,0.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); padding: 14px 24px; display: flex; justify-content: space-between; align-items: center; }
-  .menu-btn { display: none; background: var(--panel-2); border: 1px solid var(--line); color: var(--gold); padding: 7px 12px; border-radius: 8px; cursor: pointer; font-size: 18px; }
-  .page-title { font-size: 18px; font-weight: 700; color: var(--gold); }
-  .content { padding: 24px; max-width: 1350px; width: 100%; margin: 0 auto; }
+  /* Panels & Cards */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 16px;
+    margin-bottom: 16px;
+  }
+  .card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .card-head h3 { font-size: 15px; color: var(--gold); }
 
-  .btn { background: var(--gold); color: #141008; border: 1px solid var(--gold); padding: 9px 16px; border-radius: 9px; font-weight: 700; font-size: 13px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
-  .btn:hover { filter: brightness(1.08); }
+  .pkg-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 12px;
+  }
+  .pkg-box {
+    background: var(--card-2);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .pkg-box.selected { border: 2px solid var(--gold); }
+  .pkg-title { font-size: 15px; font-weight: 700; color: var(--text); }
+  .pkg-price { font-size: 19px; font-weight: 800; color: var(--gold); margin: 6px 0; }
+  .pkg-items { font-size: 12px; color: var(--muted); margin-bottom: 12px; padding-left: 16px; }
+
+  .srv-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .srv-row:last-child { border-bottom: none; }
+
+  .btn {
+    background: var(--gold);
+    color: #141008;
+    border: 1px solid var(--gold);
+    padding: 9px 14px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
   .btn-outline { background: transparent; color: var(--gold); }
-  .btn-danger { background: rgba(231,76,60,0.15); color: #ff6b5b; border-color: #e74c3c; }
-  .btn-success { background: rgba(46,204,113,0.15); color: #2ecc71; border-color: #2ecc71; }
-  .btn-sm { padding: 5px 10px; font-size: 12px; border-radius: 7px; }
+  .btn-green { background: var(--green); color: #08180e; border-color: var(--green); }
+  .btn-red { background: rgba(231,76,60,0.15); color: #ff7666; border-color: var(--red); }
+  .btn-sm { padding: 5px 10px; font-size: 12px; }
 
-  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px; margin-bottom: 18px; }
-  .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; gap: 10px; flex-wrap: wrap; }
-  .card-title { font-size: 15px; font-weight: 700; color: var(--gold); }
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+  }
+  label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+  input, select {
+    width: 100%;
+    background: var(--card-2);
+    border: 1px solid var(--line);
+    color: var(--text);
+    padding: 9px 11px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    outline: none;
+  }
+  input:focus, select:focus { border-color: var(--gold); }
 
-  .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 20px; }
-  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
-  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 18px; }
-
-  .stat-card { background: linear-gradient(145deg, #16161b, #101013); border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
-  .stat-label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
-  .stat-val { font-size: 24px; font-weight: 800; color: var(--text); margin-top: 6px; }
-  .stat-sub { font-size: 11.5px; color: var(--gold); margin-top: 4px; }
-
-  .form-group { margin-bottom: 12px; text-align: left; }
-  .form-group label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 5px; }
-  input, select, textarea { width: 100%; background: var(--panel-2); border: 1px solid var(--line); color: var(--text); padding: 9px 12px; border-radius: 9px; font-size: 13.5px; outline: none; }
-  input:focus, select:focus, textarea:focus { border-color: var(--gold); }
-
-  .table-wrap { overflow-x: auto; }
   table { width: 100%; border-collapse: collapse; font-size: 13px; }
-  th, td { padding: 11px 12px; text-align: left; border-bottom: 1px solid var(--line); }
-  th { color: var(--gold); font-weight: 700; background: var(--panel-2); white-space: nowrap; }
-
-  .badge { display: inline-block; padding: 3px 9px; border-radius: 20px; font-size: 11px; font-weight: 700; text-transform: uppercase; }
-  .badge-gold { background: rgba(216,181,109,0.18); color: var(--gold); }
-  .badge-green { background: rgba(46,204,113,0.18); color: #2ecc71; }
-  .badge-orange { background: rgba(243,156,18,0.18); color: #f39c12; }
-
-  .alert { padding: 12px 14px; border-radius: 10px; font-size: 13px; margin-bottom: 14px; border-left: 4px solid var(--gold); background: rgba(216,181,109,0.1); }
-  .alert-warn { border-left-color: var(--red); background: rgba(231,76,60,0.12); color: #ff8a7e; }
-  .alert-ok { border-left-color: var(--green); background: rgba(46,204,113,0.12); color: #6be89e; }
+  th, td { padding: 9px 8px; border-bottom: 1px solid var(--line); text-align: left; }
+  th { color: var(--gold); }
 
   #printArea { display: none; }
   @media print {
     body * { visibility: hidden; }
     #printArea, #printArea * { visibility: visible; }
-    #printArea { display: block !important; position: absolute; left: 0; top: 0; width: 100%; background: #fff !important; color: #111 !important; padding: 20px; }
-  }
-  @media (max-width: 860px) {
-    .sidebar { transform: translateX(-100%); }
-    .sidebar.open { transform: translateX(0); }
-    .main-wrap { margin-left: 0; }
-    .menu-btn { display: inline-block; }
+    #printArea {
+      display: block !important;
+      position: absolute; left: 0; top: 0; width: 100%;
+      background: #fff !important; color: #111 !important;
+      padding: 20px;
+    }
   }
 </style>
 </head>
 <body>
 
-<div id="appShell">
-  <aside class="sidebar" id="sidebar">
-    <div class="brand-box">
-      <div class="brand-mini"><span></span><span></span><span></span><span></span></div>
-      <div>
-        <div class="brand-title">FOUR SQUARE</div>
-        <div class="brand-sub">Events Workspace</div>
-      </div>
-    </div>
-    <div class="nav-list" id="navMenu"></div>
-  </aside>
-
-  <div class="main-wrap">
-    <header class="topbar">
-      <div style="display:flex; align-items:center; gap:12px;">
-        <button type="button" id="menuToggleBtn" class="menu-btn">&#9776;</button>
-        <div class="page-title" id="pageHeading">Dashboard</div>
-      </div>
-      <div style="display:flex; gap:8px; align-items:center;">
-        <button type="button" id="quickBuilderBtn" class="btn btn-sm">+ Custom Package</button>
-      </div>
-    </header>
-    <main class="content" id="mainContent"></main>
+<header>
+  <div class="brand" id="homeLogoBtn">
+    <div class="logo-box"><span></span><span></span><span></span><span></span></div>
+    <h1>FOUR SQUARE EVENTS</h1>
   </div>
-</div>
+  <div class="nav-tabs">
+    <button type="button" class="tab-btn active" data-view="home">Events</button>
+    <button type="button" class="tab-btn" data-view="quotes">Saved Quotations</button>
+    <button type="button" class="tab-btn" data-view="prices">Manage Prices</button>
+  </div>
+</header>
 
+<div class="container" id="appView"></div>
 <div id="printArea"></div>
 
 <script>
 (function() {
-  if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.getRegistrations().then(function(regs) {
-      for (var i = 0; i < regs.length; i++) regs[i].unregister();
-    }).catch(function() {});
-  }
+  var DB_KEY = 'fse_simple_app_v1';
 
-  var STORAGE_KEY = 'fse_direct_v1';
-
-  var defaultData = {
-    settings: {
-      businessName: 'FOUR SQUARE EVENTS',
-      phone: '+91 98765 43210',
-      email: 'hello@foursquareevents.in',
-      address: 'Dindigul, Tamil Nadu, India',
-      gstEnabled: false,
-      gstRate: 18,
-      globalTerms: '1. 50% advance payment is required to confirm booking.\n2. Balance 50% due before event completion.\n3. Quotation valid for 15 days.'
-    },
-    categories: [
-      { id: 'cat1', name: 'Baby Shower', active: true },
-      { id: 'cat2', name: 'Birthday Event', active: true },
-      { id: 'cat3', name: 'Naming Ceremony', active: true },
-      { id: 'cat4', name: 'Shop Opening', active: true },
-      { id: 'cat5', name: 'House Warming', active: true }
-    ],
-    services: [
-      { id: 'srv1', name: 'Premium Backdrop & Arch Decor', cat: 'Stage Decoration', sell: 12000, cost: 6500, unit: 'Setup', desc: 'Customized theme backdrop with balloons & LED lights' },
-      { id: 'srv2', name: 'Organic Balloon Garland (15 ft)', cat: 'Balloon Decoration', sell: 4500, cost: 2000, unit: 'Setup', desc: 'Metallic & matte balloon garland' },
-      { id: 'srv3', name: 'Candid Photography (4 Hours)', cat: 'Photography', sell: 8500, cost: 4500, unit: 'Session', desc: 'Edited photos via cloud gallery' },
-      { id: 'srv4', name: 'Traditional & Highlight Videography', cat: 'Videography', sell: 10000, cost: 5500, unit: 'Session', desc: 'Full event coverage + highlight reel' },
-      { id: 'srv5', name: '2-Tier Custom Theme Cake (3 Kg)', cat: 'Birthday Cake', sell: 4200, cost: 2400, unit: '3 Kg', desc: 'Custom name topper theme cake' },
-      { id: 'srv6', name: 'Welcome Board & Easel Stand', cat: 'Invitation Cards', sell: 1500, cost: 600, unit: 'Piece', desc: 'Printed welcome signage with stand' },
-      { id: 'srv7', name: 'Cold Pyro & Fog Entry (4 Shots)', cat: 'Special Effects', sell: 3500, cost: 1600, unit: 'Pack', desc: 'Indoor cold fire fountains for grand entry' },
-      { id: 'srv8', name: 'Compact DJ & 2 Top Speakers', cat: 'DJ and Sound', sell: 6000, cost: 3000, unit: 'Event', desc: 'Sound system with cordless mic' }
+  var defaultDB = {
+    events: [
+      { id: 'baby-shower', name: 'Baby Shower', icon: '🤰', desc: 'Traditional & modern Seemantham decor' },
+      { id: 'name-ceremony', name: 'Name Ceremony', icon: '👶', desc: 'Cradle setup, floral stage & photography' },
+      { id: 'birthday-party', name: 'Birthday Party', icon: '🎂', desc: 'Theme balloons, backdrop, cake & fun' },
+      { id: 'shop-opening', name: 'New Shop Opening', icon: ' ribbon / 🏪', icon: '🏪', desc: 'Grand entrance arch, garlands & sound' },
+      { id: 'house-warming', name: 'House Warming', icon: '🏡', desc: 'Grihapravesam traditional floral & lights' }
     ],
     packages: [
-      { id: 'pkg1', name: 'Basic Celebration Package', eventCat: 'Birthday Event', serviceIds: ['srv2', 'srv6', 'srv5'], price: 9500, desc: 'Ideal for home birthdays & intimate gatherings' },
-      { id: 'pkg2', name: 'Standard Baby Shower Package', eventCat: 'Baby Shower', serviceIds: ['srv1', 'srv3', 'srv6'], price: 20500, desc: 'Stage decor, photography & welcome board' },
-      { id: 'pkg3', name: 'Premium Grand Event Package', eventCat: 'Naming Ceremony', serviceIds: ['srv1', 'srv3', 'srv4', 'srv7', 'srv8'], price: 38000, desc: 'All-inclusive grand celebration setup' }
+      { id: 'p1', eventId: 'baby-shower', name: 'Basic Baby Shower', price: 12000, items: ['Backdrop Frame & Drapes', 'Balloon Arch', 'Welcome Board'] },
+      { id: 'p2', eventId: 'baby-shower', name: 'Standard Baby Shower', price: 22000, items: ['Premium Floral Backdrop', 'Candid Photography', 'LED Lights', 'Welcome Board'] },
+      { id: 'p3', eventId: 'baby-shower', name: 'Premium Baby Shower', price: 35000, items: ['Luxury Theme Stage', 'Photo + Highlight Video', 'Cold Pyro Entry', 'Return Gifts (25 Nos)'] },
+
+      { id: 'p4', eventId: 'name-ceremony', name: 'Basic Naming Setup', price: 10000, items: ['Decorated Cradle', 'Pastel Balloon Backdrop', 'Welcome Stand'] },
+      { id: 'p5', eventId: 'name-ceremony', name: 'Standard Naming Ceremony', price: 19500, items: ['Floral Cradle + Backdrop', 'Photography (4 Hrs)', 'Name Reveal Board'] },
+      { id: 'p6', eventId: 'name-ceremony', name: 'Premium Naming Ceremony', price: 32000, items: ['Grand Stage & Cradle', 'Photo + Video', 'LED Wash Lights', 'Return Gifts (25 Nos)'] },
+
+      { id: 'p7', eventId: 'birthday-party', name: 'Basic Birthday', price: 8500, items: ['Ring Backdrop + Balloons', '2 Kg Theme Cake', 'Welcome Board'] },
+      { id: 'p8', eventId: 'birthday-party', name: 'Standard Birthday', price: 18000, items: ['3D Theme Backdrop', 'Candid Photography', '3 Kg Custom Cake', 'LED Lights'] },
+      { id: 'p9', eventId: 'birthday-party', name: 'Premium Birthday', price: 30000, items: ['Grand Theme Stage', 'Photo + Video Reel', 'Cold Pyro + Fog', 'DJ & Sound'] },
+
+      { id: 'p10', eventId: 'shop-opening', name: 'Basic Shop Opening', price: 9000, items: ['Entrance Balloon Arch', 'Ribbon Cutting Stand', 'Fresh Flower Garlands'] },
+      { id: 'p11', eventId: 'shop-opening', name: 'Standard Shop Opening', price: 17500, items: ['Grand Entrance Decor', 'Photography Coverage', 'PA Sound & Mic', 'Welcome Signage'] },
+      { id: 'p12', eventId: 'shop-opening', name: 'Premium Shop Opening', price: 28000, items: ['Full Facade Decor', 'Photo + Promo Reel', 'DJ Sound & Lighting', 'Cold Pyro Entry'] },
+
+      { id: 'p13', eventId: 'house-warming', name: 'Basic House Warming', price: 11000, items: ['Main Door Floral Toran', 'Banana Tree & Mango Leaves', 'Entrance Rangoli Decor'] },
+      { id: 'p14', eventId: 'house-warming', name: 'Standard House Warming', price: 21000, items: ['Full Elevation Flower & Lights', 'Photography Coverage', 'Entrance Arch'] },
+      { id: 'p15', eventId: 'house-warming', name: 'Premium House Warming', price: 34000, items: ['Luxury Floral & Serial Lights', 'Photo + Family Video', 'Return Gift Hampers (25 Nos)'] }
     ],
-    customers: [
-      { id: 'cust1', name: 'Karthik Raja', phone: '9876543210', address: 'Dindigul', notes: 'Sample customer' }
+    services: [
+      { id: 's1', name: 'Theme Stage Backdrop', price: 10000 },
+      { id: 's2', name: 'Organic Balloon Garland', price: 4500 },
+      { id: 's3', name: 'Candid Photography (4 Hrs)', price: 8500 },
+      { id: 's4', name: 'Videography + Highlight Reel', price: 10000 },
+      { id: 's5', name: 'Custom Theme Cake (3 Kg)', price: 4000 },
+      { id: 's6', name: 'Welcome Board & Easel', price: 1500 },
+      { id: 's7', name: 'Cold Pyro & Fog Entry', price: 3500 },
+      { id: 's8', name: 'DJ & Sound System', price: 6000 },
+      { id: 's9', name: 'LED Stage Lighting Set', price: 3000 },
+      { id: 's10', name: 'Return Gifts Pack (25 Nos)', price: 5000 }
     ],
     quotations: [],
-    bookings: [],
-    payments: [],
-    expenses: [],
-    quoteCounter: 1
+    quoteSeq: 1
   };
 
   function loadDB() {
     try {
-      var raw = JSON.parse(localStorage.getItem(STORAGE_KEY));
-      if (!raw) return JSON.parse(JSON.stringify(defaultData));
+      var saved = JSON.parse(localStorage.getItem(DB_KEY));
+      if (!saved) return JSON.parse(JSON.stringify(defaultDB));
       return {
-        settings: Object.assign({}, defaultData.settings, raw.settings || {}),
-        categories: Array.isArray(raw.categories) ? raw.categories : defaultData.categories,
-        services: Array.isArray(raw.services) ? raw.services : defaultData.services,
-        packages: Array.isArray(raw.packages) ? raw.packages : defaultData.packages,
-        customers: Array.isArray(raw.customers) ? raw.customers : defaultData.customers,
-        quotations: Array.isArray(raw.quotations) ? raw.quotations : [],
-        bookings: Array.isArray(raw.bookings) ? raw.bookings : [],
-        payments: Array.isArray(raw.payments) ? raw.payments : [],
-        expenses: Array.isArray(raw.expenses) ? raw.expenses : [],
-        quoteCounter: Number(raw.quoteCounter || 1)
+        events: defaultDB.events,
+        packages: Array.isArray(saved.packages) ? saved.packages : defaultDB.packages,
+        services: Array.isArray(saved.services) ? saved.services : defaultDB.services,
+        quotations: Array.isArray(saved.quotations) ? saved.quotations : [],
+        quoteSeq: Number(saved.quoteSeq || 1)
       };
     } catch (e) {
-      return JSON.parse(JSON.stringify(defaultData));
+      return JSON.parse(JSON.stringify(defaultDB));
     }
   }
 
   var db = loadDB();
   function saveDB() {
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(db)); } catch (e) {}
+    try { localStorage.setItem(DB_KEY, JSON.stringify(db)); } catch (e) {}
   }
 
-  var currentPage = 'dashboard';
-  var builderCart = { customerId: '', eventCategory: 'Baby Shower', eventDate: '', venue: '', budget: '', discount: 0, items: [] };
+  var state = {
+    view: 'home', // 'home' | 'builder' | 'quotes' | 'prices'
+    selectedEventId: 'baby-shower',
+    selectedPkgId: '',
+    customCart: [], // { id, name, qty, price }
+    discount: 0,
+    custName: '',
+    custPhone: '',
+    eventDate: '',
+    venue: ''
+  };
 
-  function fmtMoney(n) { return '₹' + Number(n || 0).toLocaleString('en-IN'); }
-  function fmtDate(d) {
+  function money(n) { return '₹' + Number(n || 0).toLocaleString('en-IN'); }
+  function formatDate(d) {
     if (!d) return '-';
-    var p = String(d).split('-');
-    return p.length === 3 ? (p[2] + '-' + p[1] + '-' + p[0]) : d;
+    var parts = d.split('-');
+    return parts.length === 3 ? (parts[2] + '-' + parts[1] + '-' + parts[0]) : d;
   }
-  function uid(p) { return p + '_' + Math.random().toString(36).slice(2, 8); }
 
-  var navItems = [
-    { id: 'dashboard', label: 'Dashboard' },
-    { id: 'builder', label: 'Custom Your Package' },
-    { id: 'catalogue', label: 'Service Catalogue' },
-    { id: 'packages', label: 'Packages' },
-    { id: 'quotations', label: 'Quotations' },
-    { id: 'bookings', label: 'Bookings' },
-    { id: 'customers', label: 'Customers' },
-    { id: 'payments', label: 'Payments' },
-    { id: 'expenses', label: 'Expenses & P&L' },
-    { id: 'settings', label: 'Settings & Backup' }
-  ];
+  function switchView(viewName) {
+    state.view = viewName;
+    var tabs = document.querySelectorAll('.tab-btn');
+    for (var i = 0; i < tabs.length; i++) {
+      tabs[i].classList.toggle('active', tabs[i].getAttribute('data-view') === viewName);
+    }
+    render();
+  }
 
-  function renderNav() {
-    var list = document.getElementById('navMenu');
-    list.innerHTML = navItems.map(function(i) {
-      return '<div class="nav-item ' + (currentPage === i.id ? 'active' : '') + '" data-page="' + i.id + '"><span>' + i.label + '</span></div>';
-    }).join('');
-    var els = list.querySelectorAll('.nav-item');
-    for (var k = 0; k < els.length; k++) {
-      els[k].addEventListener('click', function() {
-        navigate(this.getAttribute('data-page'));
+  function render() {
+    var root = document.getElementById('appView');
+    if (state.view === 'home') renderHome(root);
+    else if (state.view === 'builder') renderBuilder(root);
+    else if (state.view === 'quotes') renderQuotes(root);
+    else if (state.view === 'prices') renderPrices(root);
+  }
+
+  /* 1. HOME SCREEN: 5 EVENTS */
+  function renderHome(root) {
+    root.innerHTML =
+      '<h2 class="section-title">Select Event Type</h2>' +
+      '<p class="section-sub">Choose an event below to view ready-made packages &amp; build a custom quotation.</p>' +
+      '<div class="event-grid">' +
+      db.events.map(function(ev) {
+        return '<div class="event-card" data-ev="' + ev.id + '">' +
+          '<div class="event-icon">' + ev.icon + '</div>' +
+          '<div class="event-name">' + ev.name + '</div>' +
+          '<div class="event-desc">' + ev.desc + '</div>' +
+        '</div>';
+      }).join('') +
+      '</div>';
+
+    var cards = root.querySelectorAll('.event-card');
+    for (var i = 0; i < cards.length; i++) {
+      cards[i].addEventListener('click', function() {
+        state.selectedEventId = this.getAttribute('data-ev');
+        state.selectedPkgId = '';
+        state.customCart = [];
+        state.discount = 0;
+        state.view = 'builder';
+        render();
       });
     }
   }
 
-  function navigate(page) {
-    currentPage = page;
-    document.getElementById('sidebar').classList.remove('open');
-    renderNav();
-    var t = navItems.find(function(n) { return n.id === page; });
-    document.getElementById('pageHeading').innerText = t ? t.label : 'Dashboard';
-    var main = document.getElementById('mainContent');
-    if (page === 'dashboard') renderDashboard(main);
-    else if (page === 'builder') renderBuilder(main);
-    else if (page === 'catalogue') renderCatalogue(main);
-    else if (page === 'packages') renderPackages(main);
-    else if (page === 'quotations') renderQuotations(main);
-    else if (page === 'bookings') renderBookings(main);
-    else if (page === 'customers') renderCustomers(main);
-    else if (page === 'payments') renderPayments(main);
-    else if (page === 'expenses') renderExpenses(main);
-    else if (page === 'settings') renderSettings(main);
-  }
+  /* 2. EVENT BUILDER: PACKAGES + CUSTOM SERVICES + QUOTATION SUMMARY */
+  function renderBuilder(root) {
+    var evObj = db.events.find(function(e) { return e.id === state.selectedEventId; }) || db.events[0];
+    var evPackages = db.packages.filter(function(p) { return p.eventId === evObj.id; });
+    var chosenPkg = db.packages.find(function(p) { return p.id === state.selectedPkgId; });
 
-  function renderDashboard(el) {
-    var confirmedBookings = db.bookings.filter(function(b) { return b.status === 'Confirmed'; }).length;
-    var upcoming = db.bookings.filter(function(b) { return b.status !== 'Cancelled' && b.status !== 'Completed'; });
-    var receivedSum = db.payments.reduce(function(s, p) { return s + Number(p.amount || 0); }, 0);
-    var expenseSum = db.expenses.reduce(function(s, e) { return s + Number(e.amount || 0); }, 0);
+    var pkgTotal = chosenPkg ? Number(chosenPkg.price) : 0;
+    var customTotal = state.customCart.reduce(function(sum, item) { return sum + (item.price * item.qty); }, 0);
+    var discount = Number(state.discount || 0);
+    var grandTotal = Math.max(0, pkgTotal + customTotal - discount);
 
-    el.innerHTML =
-      '<div class="grid-4">' +
-        '<div class="stat-card"><div class="stat-label">Total Quotations</div><div class="stat-val">' + db.quotations.length + '</div><div class="stat-sub">Ready to Book</div></div>' +
-        '<div class="stat-card"><div class="stat-label">Confirmed Bookings</div><div class="stat-val">' + confirmedBookings + '</div><div class="stat-sub">' + upcoming.length + ' Active Events</div></div>' +
-        '<div class="stat-card"><div class="stat-label">Revenue Received</div><div class="stat-val" style="color:var(--green)">' + fmtMoney(receivedSum) + '</div><div class="stat-sub">Cash Collected</div></div>' +
-        '<div class="stat-card"><div class="stat-label">Net Cash Profit</div><div class="stat-val" style="color:var(--gold)">' + fmtMoney(receivedSum - expenseSum) + '</div><div class="stat-sub">Expenses: ' + fmtMoney(expenseSum) + '</div></div>' +
+    root.innerHTML =
+      '<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:8px;">' +
+        '<div><h2 class="section-title">' + evObj.icon + ' ' + evObj.name + '</h2><p class="section-sub" style="margin:0;">Select a package, add custom services, and generate quotation.</p></div>' +
+        '<button type="button" class="btn btn-outline btn-sm" id="backEventsBtn">&larr; Change Event</button>' +
       '</div>' +
-      '<div class="card"><div class="card-header"><span class="card-title">Quick Actions</span></div>' +
-      '<div style="display:flex;flex-wrap:wrap;gap:10px">' +
-      '<button type="button" class="btn" id="dashBuildBtn">+ Custom Your Package</button>' +
-      '<button type="button" class="btn btn-outline" id="dashCustBtn">+ Add Customer</button>' +
-      '<button type="button" class="btn btn-outline" id="dashQuoteBtn">Quotations</button>' +
-      '<button type="button" class="btn btn-outline" id="dashBookBtn">Bookings</button>' +
-      '</div></div>';
 
-    document.getElementById('dashBuildBtn').onclick = function() { navigate('builder'); };
-    document.getElementById('dashCustBtn').onclick = function() { navigate('customers'); };
-    document.getElementById('dashQuoteBtn').onclick = function() { navigate('quotations'); };
-    document.getElementById('dashBookBtn').onclick = function() { navigate('bookings'); };
-  }
+      /* PACKAGES */
+      '<div class="card">' +
+        '<div class="card-head"><h3>1. Ready-Made Packages (Optional)</h3>' +
+        (chosenPkg ? '<button type="button" class="btn btn-sm btn-red" id="clearPkgBtn">Remove Package</button>' : '') +
+        '</div>' +
+        '<div class="pkg-grid">' +
+        evPackages.map(function(p) {
+          var isSel = p.id === state.selectedPkgId;
+          return '<div class="pkg-box ' + (isSel ? 'selected' : '') + '">' +
+            '<div>' +
+              '<div class="pkg-title">' + p.name + '</div>' +
+              '<div class="pkg-price">' + money(p.price) + '</div>' +
+              '<ul class="pkg-items">' + p.items.map(function(it) { return '<li>' + it + '</li>'; }).join('') + '</ul>' +
+            '</div>' +
+            '<button type="button" class="btn ' + (isSel ? 'btn-green' : 'btn-outline') + ' btn-sm selPkgBtn" data-id="' + p.id + '">' + (isSel ? 'Selected ✓' : 'Select Package') + '</button>' +
+          '</div>';
+        }).join('') +
+        '</div>' +
+      '</div>' +
 
-  function renderBuilder(el) {
-    var subtotal = builderCart.items.reduce(function(s, i) { return s + (i.unitPrice * i.qty); }, 0);
-    var discount = Number(builderCart.discount || 0);
-    var finalTotal = Math.max(0, subtotal - discount);
-    var budgetVal = Number(builderCart.budget || 0);
-    var rem = budgetVal - finalTotal;
+      /* CUSTOM SERVICES */
+      '<div class="card">' +
+        '<div class="card-head"><h3>2. Add Custom Services</h3></div>' +
+        db.services.map(function(s) {
+          var inCart = state.customCart.find(function(c) { return c.id === s.id; });
+          return '<div class="srv-row">' +
+            '<div><strong>' + s.name + '</strong><div style="font-size:12.5px; color:var(--gold);">' + money(s.price) + '</div></div>' +
+            (inCart ?
+              '<div style="display:flex; align-items:center; gap:6px;">' +
+                '<button type="button" class="btn btn-sm btn-outline decSrvBtn" data-id="' + s.id + '">-</button>' +
+                '<span style="font-weight:700; min-width:20px; text-align:center;">' + inCart.qty + '</span>' +
+                '<button type="button" class="btn btn-sm btn-outline incSrvBtn" data-id="' + s.id + '">+</button>' +
+              '</div>'
+            :
+              '<button type="button" class="btn btn-sm addSrvBtn" data-id="' + s.id + '">+ Add</button>'
+            ) +
+          '</div>';
+        }).join('') +
+      '</div>' +
 
-    var budgetAlert = '';
-    if (budgetVal > 0) {
-      budgetAlert = rem < 0
-        ? '<div class="alert alert-warn">Budget Exceeded by ' + fmtMoney(Math.abs(rem)) + ' (Target: ' + fmtMoney(budgetVal) + ' | Total: ' + fmtMoney(finalTotal) + ')</div>'
-        : '<div class="alert alert-ok">Within Budget! Remaining: ' + fmtMoney(rem) + '</div>';
+      /* SUMMARY & CUSTOMER DETAILS */
+      '<div class="card">' +
+        '<div class="card-head"><h3>3. Quotation Summary &amp; Customer Details</h3></div>' +
+        '<div class="form-grid" style="margin-bottom:14px;">' +
+          '<div><label>Customer Name *</label><input type="text" id="qCustName" value="' + state.custName + '" placeholder="Enter customer name"></div>' +
+          '<div><label>WhatsApp / Mobile Number *</label><input type="tel" id="qCustPhone" value="' + state.custPhone + '" placeholder="e.g. 9876543210"></div>' +
+          '<div><label>Event Date</label><input type="date" id="qDate" value="' + state.eventDate + '"></div>' +
+          '<div><label>Venue / Location</label><input type="text" id="qVenue" value="' + state.venue + '" placeholder="Hall or Home address"></div>' +
+        '</div>' +
+
+        '<table>' +
+          '<tr><th>Selected Item</th><th>Qty</th><th>Amount</th></tr>' +
+          (chosenPkg ? '<tr><td><strong>Package: ' + chosenPkg.name + '</strong></td><td>1</td><td>' + money(chosenPkg.price) + '</td></tr>' : '') +
+          state.customCart.map(function(c) {
+            return '<tr><td>' + c.name + '</td><td>' + c.qty + '</td><td>' + money(c.price * c.qty) + '</td></tr>';
+          }).join('') +
+          (!chosenPkg && state.customCart.length === 0 ? '<tr><td colspan="3" style="color:var(--muted);">No package or services selected yet.</td></tr>' : '') +
+        '</table>' +
+
+        '<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-top:14px; padding-top:12px; border-top:1px solid var(--line);">' +
+          '<div style="width:180px;"><label>Discount (₹)</label><input type="number" id="qDiscount" value="' + state.discount + '"></div>' +
+          '<div style="text-align:right;">' +
+            '<div style="font-size:12px; color:var(--muted);">Final Quotation Total</div>' +
+            '<div style="font-size:24px; font-weight:800; color:var(--gold);">' + money(grandTotal) + '</div>' +
+          '</div>' +
+        '</div>' +
+
+        '<div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:16px;">' +
+          '<button type="button" class="btn" id="saveQuoteActionBtn">💾 Save Quotation</button>' +
+          '<button type="button" class="btn btn-green" id="waShareActionBtn">💬 Share on WhatsApp</button>' +
+          '<button type="button" class="btn btn-outline" id="printPdfActionBtn">🖨️ Print / Save PDF</button>' +
+        '</div>' +
+      '</div>';
+
+    /* Bind Events */
+    document.getElementById('backEventsBtn').onclick = function() { switchView('home'); };
+    if (document.getElementById('clearPkgBtn')) {
+      document.getElementById('clearPkgBtn').onclick = function() { state.selectedPkgId = ''; render(); };
     }
 
-    el.innerHTML =
-      '<div class="card"><div class="card-header"><span class="card-title">1. Customer &amp; Event Details</span></div>' +
-      '<div class="grid-4">' +
-      '<div class="form-group"><label>Customer *</label><select id="bCust"><option value="">-- Select --</option>' + db.customers.map(function(c){ return '<option value="' + c.id + '"' + (builderCart.customerId===c.id?' selected':'') + '>' + c.name + ' (' + c.phone + ')</option>'; }).join('') + '</select></div>' +
-      '<div class="form-group"><label>Event Category</label><select id="bCat">' + db.categories.filter(function(c){return c.active;}).map(function(c){ return '<option value="' + c.name + '"' + (builderCart.eventCategory===c.name?' selected':'') + '>' + c.name + '</option>'; }).join('') + '</select></div>' +
-      '<div class="form-group"><label>Event Date</label><input type="date" id="bDate" value="' + builderCart.eventDate + '"></div>' +
-      '<div class="form-group"><label>Venue</label><input type="text" id="bVenue" value="' + builderCart.venue + '" placeholder="Hall / Location"></div>' +
-      '</div>' +
-      '<div class="form-group"><label style="color:var(--gold);font-weight:700">Set Your Event Budget (₹)</label><input type="number" id="bBudget" value="' + builderCart.budget + '" placeholder="e.g. 25000"></div></div>' +
-      budgetAlert +
-      '<div class="grid-2">' +
-      '<div class="card"><div class="card-header"><span class="card-title">2. Select Services</span></div>' +
-      db.services.map(function(s){
-        return '<div style="border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:8px"><div><strong>' + s.name + '</strong><div style="font-size:12px;color:var(--muted)">' + s.cat + ' • ' + fmtMoney(s.sell) + '</div></div><button type="button" class="btn btn-sm addSrvBtn" data-id="' + s.id + '">+ Add</button></div>';
-      }).join('') + '</div>' +
-      '<div class="card"><div class="card-header"><span class="card-title">3. Package Cart (' + builderCart.items.length + ')</span></div>' +
-      '<div class="table-wrap"><table><tr><th>Item</th><th>Qty</th><th>Total</th><th></th></tr>' +
-      builderCart.items.map(function(it, idx){
-        return '<tr><td>' + it.name + '</td><td>' + it.qty + '</td><td>' + fmtMoney(it.unitPrice*it.qty) + '</td><td><button type="button" class="btn btn-sm btn-danger rmItemBtn" data-idx="' + idx + '">X</button></td></tr>';
-      }).join('') +
-      '</table></div>' +
-      '<div class="form-group" style="margin-top:12px"><label>Discount (₹)</label><input type="number" id="bDisc" value="' + builderCart.discount + '"></div>' +
-      '<div style="font-size:16px;color:var(--gold);font-weight:800;margin:10px 0">Final Total: ' + fmtMoney(finalTotal) + '</div>' +
-      '<button type="button" class="btn" style="width:100%
+    var pkgBtns = root.querySelectorAll('.selPkgBtn');
+    for (var p = 0; p < pkgBtns.length; p++) {
+      pkgBtns[p].onclick = function() {
+        state.selectedPkgId = this.getAttribute('data-id');
+        render();
+      };
+    }
+
+    var addBtns = root.querySelectorAll('.addSrvBtn');
+    for (var a = 0; a < addBtns.length; a++) {
+      addBtns[a].onclick = function() {
+        var id = this.getAttribute('data-id');
+        var srv = db.services.find(function(x) { return x.id === id; });
+        if (srv) state.customCart.push({ id: srv.id, name: srv.name, qty: 1, price: Number(srv.price) });
+        render();
+      };
+    }
+
+    var incBtns = root.querySelectorAll('.incSrvBtn');
+    for (var inc = 0; inc < incBtns.length; inc++) {
+      incBtns[inc].onclick = function() {
+      
