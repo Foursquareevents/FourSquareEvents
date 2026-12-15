@@ -61,7 +61,7 @@
     <button type="button" class="tab" id="t_prices" onclick="goTab('prices')">Manage Prices</button>
   </div>
 </header>
-<div id="statusBar">Loading script...</div>
+<div id="statusBar">Initializing...</div>
 <div class="wrap" id="app"></div>
 <div id="printArea"></div>
 
@@ -72,36 +72,40 @@ if ('serviceWorker' in navigator) {
 
 window.onerror = function(msg, url, line) {
   var sb = document.getElementById('statusBar');
-  if (sb) { sb.style.background = '#3b1414'; sb.style.color = '#ff8a8a'; sb.innerText = 'Error line ' + line + ': ' + msg; }
+  if (sb) {
+    sb.style.background = '#3b1414';
+    sb.style.color = '#ff8a8a';
+    sb.innerText = 'Error at line ' + line + ': ' + msg;
+  }
 };
 
-var DB_KEY = 'fse_clean_v2';
+var DB_KEY = 'fse_clean_v3';
 var pendingNewImg = '';
 
 var defaultData = {
   events: [
-    { id: 'baby', name: 'Baby Shower', desc: 'Seemantham stage & floral decor' },
-    { id: 'naming', name: 'Name Ceremony', desc: 'Cradle setup & photography' },
-    { id: 'birthday', name: 'Birthday Party', desc: 'Theme balloons, backdrop & cake' },
-    { id: 'shop', name: 'New Shop Opening', desc: 'Entrance arch, garlands & sound' },
-    { id: 'house', name: 'House Warming', desc: 'Traditional floral & lighting' }
+    { id: 'baby', name: 'Baby Shower', desc: 'Seemantham stage and floral decor' },
+    { id: 'naming', name: 'Name Ceremony', desc: 'Cradle setup and photography' },
+    { id: 'birthday', name: 'Birthday Party', desc: 'Theme balloons, backdrop and cake' },
+    { id: 'shop', name: 'New Shop Opening', desc: 'Entrance arch, garlands and sound' },
+    { id: 'house', name: 'House Warming', desc: 'Traditional floral and lighting' }
   ],
   packages: [
-    { id: 'p1', ev: 'baby', name: 'Basic Baby Shower', price: 12000, items: 'Backdrop + Balloon Arch + Welcome Board' },
-    { id: 'p2', ev: 'baby', name: 'Standard Baby Shower', price: 22000, items: 'Floral Stage + Candid Photo + LED Lights' },
-    { id: 'p3', ev: 'baby', name: 'Premium Baby Shower', price: 35000, items: 'Luxury Stage + Photo & Video + Cold Pyro' },
-    { id: 'p4', ev: 'naming', name: 'Basic Name Ceremony', price: 10000, items: 'Decorated Cradle + Balloon Backdrop' },
-    { id: 'p5', ev: 'naming', name: 'Standard Name Ceremony', price: 19500, items: 'Floral Cradle + Photography + Name Board' },
-    { id: 'p6', ev: 'naming', name: 'Premium Name Ceremony', price: 32000, items: 'Grand Stage + Photo & Video + Return Gifts' },
-    { id: 'p7', ev: 'birthday', name: 'Basic Birthday', price: 8500, items: 'Ring Backdrop + Balloons + 2Kg Cake' },
-    { id: 'p8', ev: 'birthday', name: 'Standard Birthday', price: 18000, items: '3D Theme Stage + Photo + 3Kg Cake' },
-    { id: 'p9', ev: 'birthday', name: 'Premium Birthday', price: 30000, items: 'Grand Stage + Photo & Reel + DJ + Pyro' },
-    { id: 'p10', ev: 'shop', name: 'Basic Shop Opening', price: 9000, items: 'Entrance Balloon Arch + Ribbon Stand + Garlands' },
-    { id: 'p11', ev: 'shop', name: 'Standard Shop Opening', price: 17500, items: 'Grand Entrance Decor + Photo + Sound & Mic' },
-    { id: 'p12', ev: 'shop', name: 'Premium Shop Opening', price: 28000, items: 'Full Facade Decor + Photo & Reel + DJ + Pyro' },
-    { id: 'p13', ev: 'house', name: 'Basic House Warming', price: 11000, items: 'Main Door Floral Toran + Banana & Mango Leaves' },
-    { id: 'p14', ev: 'house', name: 'Standard House Warming', price: 21000, items: 'Full Elevation Flower & Lights + Photography' },
-    { id: 'p15', ev: 'house', name: 'Premium House Warming', price: 34000, items: 'Luxury Floral & Serial Lights + Photo & Video' }
+    { id: 'p1', ev: 'baby', name: 'Basic Baby Shower', price: 12000, items: 'Backdrop, Balloon Arch, Welcome Board' },
+    { id: 'p2', ev: 'baby', name: 'Standard Baby Shower', price: 22000, items: 'Floral Stage, Candid Photo, LED Lights' },
+    { id: 'p3', ev: 'baby', name: 'Premium Baby Shower', price: 35000, items: 'Luxury Stage, Photo and Video, Cold Pyro' },
+    { id: 'p4', ev: 'naming', name: 'Basic Name Ceremony', price: 10000, items: 'Decorated Cradle, Balloon Backdrop' },
+    { id: 'p5', ev: 'naming', name: 'Standard Name Ceremony', price: 19500, items: 'Floral Cradle, Photography, Name Board' },
+    { id: 'p6', ev: 'naming', name: 'Premium Name Ceremony', price: 32000, items: 'Grand Stage, Photo and Video, Return Gifts' },
+    { id: 'p7', ev: 'birthday', name: 'Basic Birthday', price: 8500, items: 'Ring Backdrop, Balloons, 2Kg Cake' },
+    { id: 'p8', ev: 'birthday', name: 'Standard Birthday', price: 18000, items: '3D Theme Stage, Photo, 3Kg Cake' },
+    { id: 'p9', ev: 'birthday', name: 'Premium Birthday', price: 30000, items: 'Grand Stage, Photo and Reel, DJ, Pyro' },
+    { id: 'p10', ev: 'shop', name: 'Basic Shop Opening', price: 9000, items: 'Entrance Balloon Arch, Ribbon Stand, Garlands' },
+    { id: 'p11', ev: 'shop', name: 'Standard Shop Opening', price: 17500, items: 'Grand Entrance Decor, Photo, Sound and Mic' },
+    { id: 'p12', ev: 'shop', name: 'Premium Shop Opening', price: 28000, items: 'Full Facade Decor, Photo and Reel, DJ, Pyro' },
+    { id: 'p13', ev: 'house', name: 'Basic House Warming', price: 11000, items: 'Main Door Floral Toran, Banana and Mango Leaves' },
+    { id: 'p14', ev: 'house', name: 'Standard House Warming', price: 21000, items: 'Full Elevation Flower and Lights, Photography' },
+    { id: 'p15', ev: 'house', name: 'Premium House Warming', price: 34000, items: 'Luxury Floral and Serial Lights, Photo and Video' }
   ],
   services: [
     { id: 's1', name: 'Theme Stage Backdrop', price: 10000, img: '' },
@@ -109,9 +113,9 @@ var defaultData = {
     { id: 's3', name: 'Candid Photography (4 Hrs)', price: 8500, img: '' },
     { id: 's4', name: 'Videography + Highlight Reel', price: 10000, img: '' },
     { id: 's5', name: 'Custom Theme Cake (3 Kg)', price: 4000, img: '' },
-    { id: 's6', name: 'Welcome Board & Easel', price: 1500, img: '' },
-    { id: 's7', name: 'Cold Pyro & Fog Entry', price: 3500, img: '' },
-    { id: 's8', name: 'DJ & Sound System', price: 6000, img: '' }
+    { id: 's6', name: 'Welcome Board and Easel', price: 1500, img: '' },
+    { id: 's7', name: 'Cold Pyro and Fog Entry', price: 3500, img: '' },
+    { id: 's8', name: 'DJ and Sound System', price: 6000, img: '' }
   ],
   quotes: [],
   seq: 1
@@ -126,7 +130,11 @@ try {
 }
 
 function save() {
-  try { localStorage.setItem(DB_KEY, JSON.stringify(db)); } catch (e) { alert('Storage full! Try smaller image.'); }
+  try {
+    localStorage.setItem(DB_KEY, JSON.stringify(db));
+  } catch (e) {
+    alert('Storage limit reached! Use smaller photo.');
+  }
 }
 
 var curTab = 'home';
@@ -142,7 +150,7 @@ var eVenue = '';
 function rs(n) { return 'Rs. ' + Number(n || 0).toLocaleString('en-IN'); }
 
 function srvImgHtml(s) {
-  if (s && s.img) return '<img class="srv-thumb" src="' + s.img + '" alt="' + s.name + '">';
+  if (s && s.img) return '<img class="srv-thumb" src="' + s.img + '" alt="">';
   return '<div class="srv-placeholder">No Img</div>';
 }
 
@@ -203,7 +211,7 @@ function makeQuoteObj() {
 
 function saveQuote() {
   var q = makeQuoteObj();
-  if (q.items.length === 0) return alert('Select a package or at least one service first!');
+  if (q.items.length === 0) return alert('Select a package or service first!');
   db.seq += 1;
   db.quotes.unshift(q);
   save();
@@ -299,7 +307,7 @@ function draw() {
     });
     h += '</div>';
 
-    h += '<div class="card"><strong style="color:var(--gold)">3. Customer &amp; Quotation Summary</strong>';
+    h += '<div class="card"><strong style="color:var(--gold)">3. Customer and Quotation Summary</strong>';
     h += '<div class="fgrid">';
     h += '<div><label>Customer Name</label><input value="' + cName + '" oninput="cName=this.value" placeholder="Name"></div>';
     h += '<div><label>WhatsApp Phone</label><input value="' + cPhone + '" oninput="cPhone=this.value" placeholder="10-digit mobile"></div>';
@@ -342,5 +350,5 @@ function draw() {
     });
     ph += '</table></div>';
 
-    ph += '<div class="card"><strong style="color:var(--gold)">Edit / Add Service Prices &amp; Photos</strong>';
-    ph += '<div class="fgrid"><div><label>Service Name</label><input id="nsName" placeholder="e.g. Floral Arch">
+    ph += '<div class="card"><strong style="color:var(--gold)">Edit / Add Service Prices and Photos</strong>';
+    ph += '<div class="fgrid"><div><label>Service Name</label><input id="nsName" placeholder="e.g. Fl
