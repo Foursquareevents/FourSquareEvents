@@ -44,7 +44,7 @@
   .page-title { font-size: 18px; font-weight: 700; color: var(--gold); }
   .content { padding: 24px; max-width: 1350px; width: 100%; margin: 0 auto; }
 
-  .btn { background: var(--gold); color: #141008; border: 1px solid var(--gold); padding: 9px 16px; border-radius: 9px; font-weight: 700; font-size: 13px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+  .btn { background: var(--gold); color: #141008; border: 1px solid var(--gold); padding: 10px 16px; border-radius: 9px; font-weight: 700; font-size: 13.5px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
   .btn:hover { filter: brightness(1.08); }
   .btn-outline { background: transparent; color: var(--gold); }
   .btn-danger { background: rgba(231,76,60,0.15); color: #ff6b5b; border-color: #e74c3c; }
@@ -78,7 +78,6 @@
   .badge-gold { background: rgba(216,181,109,0.18); color: var(--gold); }
   .badge-green { background: rgba(46,204,113,0.18); color: #2ecc71; }
   .badge-orange { background: rgba(243,156,18,0.18); color: #f39c12; }
-  .badge-blue { background: rgba(52,152,219,0.18); color: #5dade2; }
 
   .alert { padding: 12px 14px; border-radius: 10px; font-size: 13px; margin-bottom: 14px; border-left: 4px solid var(--gold); background: rgba(216,181,109,0.1); }
   .alert-warn { border-left-color: var(--red); background: rgba(231,76,60,0.12); color: #ff8a7e; }
@@ -110,16 +109,16 @@
     <p>Event Management &amp; Custom Package Builder</p>
     <div class="form-group">
       <label>Select Role / Username</label>
-      <select id="loginRole" onchange="document.getElementById('loginPin').value = this.value==='admin'?'1234':'1111'">
+      <select id="loginRole">
         <option value="admin">Admin (Full Access)</option>
         <option value="staff">Staff (Sales &amp; Custom Packages)</option>
       </select>
     </div>
     <div class="form-group">
       <label>PIN Code (Admin: 1234 | Staff: 1111)</label>
-      <input type="password" id="loginPin" placeholder="Enter PIN" value="1234">
+      <input type="text" id="loginPin" placeholder="Enter PIN" value="1234">
     </div>
-    <button type="button" class="btn" style="width:100%; margin-top:8px;" onclick="handleLogin()">Login to Workspace</button>
+    <button type="button" id="loginBtn" class="btn" style="width:100%; margin-top:8px;">Login to Workspace</button>
     <div id="loginMsg" style="color:#ff8a7e; font-size:12px; margin-top:10px;"></div>
   </div>
 </div>
@@ -135,203 +134,208 @@
     </div>
     <div class="nav-list" id="navMenu"></div>
     <div class="sidebar-footer">
-      <button type="button" class="btn btn-outline" style="width:100%;" onclick="logout()">Logout</button>
+      <button type="button" id="logoutBtn" class="btn btn-outline" style="width:100%;">Logout</button>
     </div>
   </aside>
 
   <div class="main-wrap">
     <header class="topbar">
       <div style="display:flex; align-items:center; gap:12px;">
-        <button type="button" class="menu-btn" onclick="toggleSidebar()">&#9776;</button>
+        <button type="button" id="menuToggleBtn" class="menu-btn">&#9776;</button>
         <div class="page-title" id="pageHeading">Dashboard</div>
       </div>
       <div style="display:flex; gap:8px; align-items:center;">
         <span class="badge badge-gold" id="topUserTag">ADMIN</span>
-        <button type="button" class="btn btn-sm" onclick="navigate('builder')">+ Custom Package</button>
+        <button type="button" id="quickBuilderBtn" class="btn btn-sm">+ Custom Package</button>
       </div>
     </header>
     <main class="content" id="mainContent"></main>
   </div>
 </div>
 
-<div class="modal-backdrop" id="modalBackdrop" onclick="if(event.target===this) closeModal()">
+<div class="modal-backdrop" id="modalBackdrop">
   <div class="modal-box" id="modalContent"></div>
 </div>
 <div id="printArea"></div>
 
 <script>
-const STORAGE_KEY = 'fse_erp_v2';
-
-const defaultData = {
-  settings: {
-    businessName: 'FOUR SQUARE EVENTS',
-    phone: '+91 98765 43210',
-    email: 'hello@foursquareevents.in',
-    address: 'Dindigul, Tamil Nadu, India',
-    gstEnabled: false,
-    gstRate: 18,
-    gstin: '',
-    globalTerms: '1. 50% advance payment is required to confirm the event booking.\n2. Balance 50% must be settled before event completion.\n3. Quotation validity is 15 days from issue date.'
-  },
-  categories: [
-    { id: 'cat1', name: 'Baby Shower', active: true },
-    { id: 'cat2', name: 'Birthday Event', active: true },
-    { id: 'cat3', name: 'Naming Ceremony', active: true },
-    { id: 'cat4', name: 'Shop Opening', active: true },
-    { id: 'cat5', name: 'House Warming', active: true }
-  ],
-  services: [
-    { id: 'srv1', name: 'Premium Backdrop & Arch Decor', cat: 'Stage Decoration', sell: 12000, cost: 6500, unit: 'Setup', desc: 'Customized theme backdrop with balloons & LED lights' },
-    { id: 'srv2', name: 'Organic Balloon Garland (15 ft)', cat: 'Balloon Decoration', sell: 4500, cost: 2000, unit: 'Setup', desc: 'Metallic & matte balloon garland' },
-    { id: 'srv3', name: 'Candid Photography (4 Hours)', cat: 'Photography', sell: 8500, cost: 4500, unit: 'Session', desc: 'Edited photos via cloud gallery' },
-    { id: 'srv4', name: 'Traditional & Highlight Videography', cat: 'Videography', sell: 10000, cost: 5500, unit: 'Session', desc: 'Full event coverage + highlight reel' },
-    { id: 'srv5', name: '2-Tier Custom Theme Cake (3 Kg)', cat: 'Birthday Cake', sell: 4200, cost: 2400, unit: '3 Kg', desc: 'Custom name topper theme cake' },
-    { id: 'srv6', name: 'Welcome Board & Easel Stand', cat: 'Invitation Cards', sell: 1500, cost: 600, unit: 'Piece', desc: 'Printed welcome signage with stand' },
-    { id: 'srv7', name: 'Cold Pyro & Fog Entry (4 Shots)', cat: 'Special Effects', sell: 3500, cost: 1600, unit: 'Pack', desc: 'Indoor cold fire fountains for grand entry' },
-    { id: 'srv8', name: 'Compact DJ & 2 Top Speakers', cat: 'DJ and Sound', sell: 6000, cost: 3000, unit: 'Event', desc: 'Sound system with cordless mic' }
-  ],
-  packages: [
-    { id: 'pkg1', name: 'Basic Celebration Package', eventCat: 'Birthday Event', serviceIds: ['srv2', 'srv6', 'srv5'], price: 9500, desc: 'Ideal for home birthdays & intimate gatherings' },
-    { id: 'pkg2', name: 'Standard Baby Shower Package', eventCat: 'Baby Shower', serviceIds: ['srv1', 'srv3', 'srv6'], price: 20500, desc: 'Stage decor, photography & welcome board' },
-    { id: 'pkg3', name: 'Premium Grand Event Package', eventCat: 'Naming Ceremony', serviceIds: ['srv1', 'srv3', 'srv4', 'srv7', 'srv8'], price: 38000, desc: 'All-inclusive grand celebration setup' }
-  ],
-  customers: [
-    { id: 'cust1', name: 'Karthik Raja', phone: '9876543210', address: 'Dindigul', notes: 'Sample customer' }
-  ],
-  quotations: [],
-  bookings: [],
-  payments: [],
-  expenses: [],
-  quoteCounter: 1
-};
-
-function loadSafeDB() {
-  try {
-    const raw = JSON.parse(localStorage.getItem(STORAGE_KEY));
-    if (!raw) return JSON.parse(JSON.stringify(defaultData));
-    return {
-      ...defaultData,
-      ...raw,
-      settings: { ...defaultData.settings, ...(raw.settings || {}) },
-      categories: Array.isArray(raw.categories) ? raw.categories : defaultData.categories,
-      services: Array.isArray(raw.services) ? raw.services : defaultData.services,
-      packages: Array.isArray(raw.packages) ? raw.packages : defaultData.packages,
-      customers: Array.isArray(raw.customers) ? raw.customers : defaultData.customers,
-      quotations: Array.isArray(raw.quotations) ? raw.quotations : [],
-      bookings: Array.isArray(raw.bookings) ? raw.bookings : [],
-      payments: Array.isArray(raw.payments) ? raw.payments : [],
-      expenses: Array.isArray(raw.expenses) ? raw.expenses : [],
-      quoteCounter: Number(raw.quoteCounter || 1)
-    };
-  } catch (e) {
-    return JSON.parse(JSON.stringify(defaultData));
+(function() {
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.getRegistrations().then(function(regs) {
+      for (var i = 0; i < regs.length; i++) regs[i].unregister();
+    }).catch(function() {});
   }
-}
 
-let db = loadSafeDB();
-function saveDB() { localStorage.setItem(STORAGE_KEY, JSON.stringify(db)); }
+  var STORAGE_KEY = 'fse_erp_v3';
 
-let currentUser = null;
-let currentPage = 'dashboard';
-let builderCart = { customerId: '', eventCategory: 'Baby Shower', eventDate: '', venue: '', budget: '', discount: 0, notes: '', items: [] };
+  var defaultData = {
+    settings: {
+      businessName: 'FOUR SQUARE EVENTS',
+      phone: '+91 98765 43210',
+      email: 'hello@foursquareevents.in',
+      address: 'Dindigul, Tamil Nadu, India',
+      gstEnabled: false,
+      gstRate: 18,
+      globalTerms: '1. 50% advance payment is required to confirm booking.\n2. Balance 50% due before event completion.\n3. Quotation valid for 15 days.'
+    },
+    categories: [
+      { id: 'cat1', name: 'Baby Shower', active: true },
+      { id: 'cat2', name: 'Birthday Event', active: true },
+      { id: 'cat3', name: 'Naming Ceremony', active: true },
+      { id: 'cat4', name: 'Shop Opening', active: true },
+      { id: 'cat5', name: 'House Warming', active: true }
+    ],
+    services: [
+      { id: 'srv1', name: 'Premium Backdrop & Arch Decor', cat: 'Stage Decoration', sell: 12000, cost: 6500, unit: 'Setup', desc: 'Customized theme backdrop with balloons & LED lights' },
+      { id: 'srv2', name: 'Organic Balloon Garland (15 ft)', cat: 'Balloon Decoration', sell: 4500, cost: 2000, unit: 'Setup', desc: 'Metallic & matte balloon garland' },
+      { id: 'srv3', name: 'Candid Photography (4 Hours)', cat: 'Photography', sell: 8500, cost: 4500, unit: 'Session', desc: 'Edited photos via cloud gallery' },
+      { id: 'srv4', name: 'Traditional & Highlight Videography', cat: 'Videography', sell: 10000, cost: 5500, unit: 'Session', desc: 'Full event coverage + highlight reel' },
+      { id: 'srv5', name: '2-Tier Custom Theme Cake (3 Kg)', cat: 'Birthday Cake', sell: 4200, cost: 2400, unit: '3 Kg', desc: 'Custom name topper theme cake' },
+      { id: 'srv6', name: 'Welcome Board & Easel Stand', cat: 'Invitation Cards', sell: 1500, cost: 600, unit: 'Piece', desc: 'Printed welcome signage with stand' },
+      { id: 'srv7', name: 'Cold Pyro & Fog Entry (4 Shots)', cat: 'Special Effects', sell: 3500, cost: 1600, unit: 'Pack', desc: 'Indoor cold fire fountains for grand entry' },
+      { id: 'srv8', name: 'Compact DJ & 2 Top Speakers', cat: 'DJ and Sound', sell: 6000, cost: 3000, unit: 'Event', desc: 'Sound system with cordless mic' }
+    ],
+    packages: [
+      { id: 'pkg1', name: 'Basic Celebration Package', eventCat: 'Birthday Event', serviceIds: ['srv2', 'srv6', 'srv5'], price: 9500, desc: 'Ideal for home birthdays & intimate gatherings' },
+      { id: 'pkg2', name: 'Standard Baby Shower Package', eventCat: 'Baby Shower', serviceIds: ['srv1', 'srv3', 'srv6'], price: 20500, desc: 'Stage decor, photography & welcome board' },
+      { id: 'pkg3', name: 'Premium Grand Event Package', eventCat: 'Naming Ceremony', serviceIds: ['srv1', 'srv3', 'srv4', 'srv7', 'srv8'], price: 38000, desc: 'All-inclusive grand celebration setup' }
+    ],
+    customers: [
+      { id: 'cust1', name: 'Karthik Raja', phone: '9876543210', address: 'Dindigul', notes: 'Sample customer' }
+    ],
+    quotations: [],
+    bookings: [],
+    payments: [],
+    expenses: [],
+    quoteCounter: 1
+  };
 
-const fmtMoney = n => '₹' + Number(n || 0).toLocaleString('en-IN');
-const fmtDate = d => {
-  if (!d) return '-';
-  const p = String(d).split('-');
-  return p.length === 3 ? `${p[2]}-${p[1]}-${p[0]}` : d;
-};
-const uid = p => p + '_' + Math.random().toString(36).slice(2, 8);
-const isAdmin = () => currentUser === 'admin';
+  function loadDB() {
+    try {
+      var raw = JSON.parse(localStorage.getItem(STORAGE_KEY));
+      if (!raw) return JSON.parse(JSON.stringify(defaultData));
+      return {
+        settings: Object.assign({}, defaultData.settings, raw.settings || {}),
+        categories: Array.isArray(raw.categories) ? raw.categories : defaultData.categories,
+        services: Array.isArray(raw.services) ? raw.services : defaultData.services,
+        packages: Array.isArray(raw.packages) ? raw.packages : defaultData.packages,
+        customers: Array.isArray(raw.customers) ? raw.customers : defaultData.customers,
+        quotations: Array.isArray(raw.quotations) ? raw.quotations : [],
+        bookings: Array.isArray(raw.bookings) ? raw.bookings : [],
+        payments: Array.isArray(raw.payments) ? raw.payments : [],
+        expenses: Array.isArray(raw.expenses) ? raw.expenses : [],
+        quoteCounter: Number(raw.quoteCounter || 1)
+      };
+    } catch (e) {
+      return JSON.parse(JSON.stringify(defaultData));
+    }
+  }
 
-function handleLogin() {
-  const role = document.getElementById('loginRole').value;
-  const pin = String(document.getElementById('loginPin').value).trim();
-  const msgEl = document.getElementById('loginMsg');
-  if ((role === 'admin' && pin === '1234') || (role === 'staff' && pin === '1111')) {
-    msgEl.innerText = '';
-    currentUser = role;
-    document.getElementById('loginScreen').style.display = 'none';
-    document.getElementById('appShell').style.display = 'block';
-    document.getElementById('roleBadge').innerText = role === 'admin' ? 'ADMIN PANEL' : 'STAFF PANEL';
-    document.getElementById('topUserTag').innerText = role.toUpperCase();
+  var db = loadDB();
+  function saveDB() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(db)); } catch (e) {}
+  }
+
+  var currentUser = null;
+  var currentPage = 'dashboard';
+  var builderCart = { customerId: '', eventCategory: 'Baby Shower', eventDate: '', venue: '', budget: '', discount: 0, items: [] };
+
+  function fmtMoney(n) { return '₹' + Number(n || 0).toLocaleString('en-IN'); }
+  function fmtDate(d) {
+    if (!d) return '-';
+    var p = String(d).split('-');
+    return p.length === 3 ? (p[2] + '-' + p[1] + '-' + p[0]) : d;
+  }
+  function uid(p) { return p + '_' + Math.random().toString(36).slice(2, 8); }
+  function isAdmin() { return currentUser === 'admin'; }
+
+  function handleLogin() {
+    var msgEl = document.getElementById('loginMsg');
+    try {
+      var role = document.getElementById('loginRole').value;
+      var pin = String(document.getElementById('loginPin').value || '').trim();
+      if ((role === 'admin' && pin === '1234') || (role === 'staff' && pin === '1111')) {
+        msgEl.innerText = '';
+        currentUser = role;
+        document.getElementById('loginScreen').style.display = 'none';
+        document.getElementById('appShell').style.display = 'block';
+        document.getElementById('roleBadge').innerText = role === 'admin' ? 'ADMIN PANEL' : 'STAFF PANEL';
+        document.getElementById('topUserTag').innerText = role.toUpperCase();
+        renderNav();
+        navigate('dashboard');
+      } else {
+        msgEl.innerText = 'Invalid PIN! Use 1234 for Admin or 1111 for Staff.';
+      }
+    } catch (err) {
+      msgEl.innerText = 'Error: ' + err.message;
+    }
+  }
+
+  function logout() {
+    currentUser = null;
+    document.getElementById('appShell').style.display = 'none';
+    document.getElementById('loginScreen').style.display = 'flex';
+  }
+
+  var navItems = [
+    { id: 'dashboard', label: 'Dashboard', adminOnly: false },
+    { id: 'builder', label: 'Custom Your Package', adminOnly: false },
+    { id: 'catalogue', label: 'Service Catalogue', adminOnly: false },
+    { id: 'packages', label: 'Packages', adminOnly: false },
+    { id: 'quotations', label: 'Quotations', adminOnly: false },
+    { id: 'bookings', label: 'Bookings', adminOnly: false },
+    { id: 'customers', label: 'Customers', adminOnly: false },
+    { id: 'payments', label: 'Payments', adminOnly: true },
+    { id: 'expenses', label: 'Expenses & P&L', adminOnly: true },
+    { id: 'settings', label: 'Settings & Backup', adminOnly: true }
+  ];
+
+  function renderNav() {
+    var list = document.getElementById('navMenu');
+    list.innerHTML = navItems.filter(function(i) { return !i.adminOnly || isAdmin(); }).map(function(i) {
+      return '<div class="nav-item ' + (currentPage === i.id ? 'active' : '') + '" data-page="' + i.id + '"><span>' + i.label + '</span></div>';
+    }).join('');
+    var els = list.querySelectorAll('.nav-item');
+    for (var k = 0; k < els.length; k++) {
+      els[k].addEventListener('click', function() {
+        navigate(this.getAttribute('data-page'));
+      });
+    }
+  }
+
+  function navigate(page) {
+    currentPage = page;
+    document.getElementById('sidebar').classList.remove('open');
     renderNav();
-    navigate('dashboard');
-  } else {
-    msgEl.innerText = 'Invalid PIN! Use 1234 for Admin or 1111 for Staff.';
+    var t = navItems.find(function(n) { return n.id === page; });
+    document.getElementById('pageHeading').innerText = t ? t.label : 'Dashboard';
+    var main = document.getElementById('mainContent');
+    if (page === 'dashboard') renderDashboard(main);
+    else if (page === 'builder') renderBuilder(main);
+    else if (page === 'catalogue') renderCatalogue(main);
+    else if (page === 'packages') renderPackages(main);
+    else if (page === 'quotations') renderQuotations(main);
+    else if (page === 'bookings') renderBookings(main);
+    else if (page === 'customers') renderCustomers(main);
+    else if (page === 'payments') renderPayments(main);
+    else if (page === 'expenses') renderExpenses(main);
+    else if (page === 'settings') renderSettings(main);
   }
-}
 
-function logout() {
-  currentUser = null;
-  document.getElementById('appShell').style.display = 'none';
-  document.getElementById('loginScreen').style.display = 'flex';
-}
+  function renderDashboard(el) {
+    var pendingApproval = db.quotations.filter(function(q) { return q.status === 'Admin Approval Pending'; }).length;
+    var confirmedBookings = db.bookings.filter(function(b) { return b.status === 'Confirmed'; }).length;
+    var upcoming = db.bookings.filter(function(b) { return b.status !== 'Cancelled' && b.status !== 'Completed'; });
+    var receivedSum = db.payments.reduce(function(s, p) { return s + Number(p.amount || 0); }, 0);
+    var expenseSum = db.expenses.reduce(function(s, e) { return s + Number(e.amount || 0); }, 0);
 
-function toggleSidebar() { document.getElementById('sidebar').classList.toggle('open'); }
-
-const navItems = [
-  { id: 'dashboard', label: 'Dashboard', adminOnly: false },
-  { id: 'builder', label: 'Custom Your Package', adminOnly: false },
-  { id: 'catalogue', label: 'Service Catalogue', adminOnly: false },
-  { id: 'packages', label: 'Packages', adminOnly: false },
-  { id: 'quotations', label: 'Quotations', adminOnly: false },
-  { id: 'bookings', label: 'Bookings', adminOnly: false },
-  { id: 'customers', label: 'Customers', adminOnly: false },
-  { id: 'payments', label: 'Payments', adminOnly: true },
-  { id: 'expenses', label: 'Expenses & P&L', adminOnly: true },
-  { id: 'settings', label: 'Settings & Backup', adminOnly: true }
-];
-
-function renderNav() {
-  const list = document.getElementById('navMenu');
-  list.innerHTML = navItems.filter(i => !i.adminOnly || isAdmin()).map(i => `
-    <div class="nav-item ${currentPage===i.id?'active':''}" onclick="navigate('${i.id}')"><span>${i.label}</span></div>
-  `).join('');
-}
-
-function navigate(page) {
-  currentPage = page;
-  document.getElementById('sidebar').classList.remove('open');
-  renderNav();
-  const t = navItems.find(n => n.id === page);
-  document.getElementById('pageHeading').innerText = t ? t.label : 'Dashboard';
-  const main = document.getElementById('mainContent');
-  if (page === 'dashboard') renderDashboard(main);
-  else if (page === 'builder') renderBuilder(main);
-  else if (page === 'catalogue') renderCatalogue(main);
-  else if (page === 'packages') renderPackages(main);
-  else if (page === 'quotations') renderQuotations(main);
-  else if (page === 'bookings') renderBookings(main);
-  else if (page === 'customers') renderCustomers(main);
-  else if (page === 'payments') renderPayments(main);
-  else if (page === 'expenses') renderExpenses(main);
-  else if (page === 'settings') renderSettings(main);
-}
-
-function renderDashboard(el) {
-  const pendingApproval = db.quotations.filter(q => q.status === 'Admin Approval Pending').length;
-  const confirmedBookings = db.bookings.filter(b => b.status === 'Confirmed').length;
-  const upcoming = db.bookings.filter(b => b.status !== 'Cancelled' && b.status !== 'Completed');
-  const bookingSum = db.bookings.filter(b => b.status !== 'Cancelled').reduce((s, b) => s + Number(b.finalAmount || 0), 0);
-  const receivedSum = db.payments.reduce((s, p) => s + Number(p.amount || 0), 0);
-  const expenseSum = db.expenses.reduce((s, e) => s + Number(e.amount || 0), 0);
-
-  el.innerHTML = `
-    <div class="grid-4">
-      <div class="stat-card"><div class="stat-label">Total Quotations</div><div class="stat-val">${db.quotations.length}</div><div class="stat-sub">${pendingApproval} Pending Approval</div></div>
-      <div class="stat-card"><div class="stat-label">Confirmed Bookings</div><div class="stat-val">${confirmedBookings}</div><div class="stat-sub">${upcoming.length} Active Events</div></div>
-      ${isAdmin() ? `
-        <div class="stat-card"><div class="stat-label">Revenue Received</div><div class="stat-val" style="color:var(--green)">${fmtMoney(receivedSum)}</div><div class="stat-sub">Pending Balance: ${fmtMoney(Math.max(0, bookingSum - receivedSum))}</div></div>
-        <div class="stat-card"><div class="stat-label">Net Cash Profit</div><div class="stat-val" style="color:var(--gold)">${fmtMoney(receivedSum - expenseSum)}</div><div class="stat-sub">Expenses: ${fmtMoney(expenseSum)}</div></div>
-      ` : `
-        <div class="stat-card"><div class="stat-label">Services</div><div class="stat-val">${db.services.length}</div><div class="stat-sub">Catalogue Items</div></div>
-        <div class="stat-card"><div class="stat-label">Customers</div><div class="stat-val">${db.customers.length}</div><div class="stat-sub">Saved Profiles</div></div>
-      `}
-    </div>
-    <div class="card">
-      <div class="card-header"><span class="card-title">Quick Actions</span></div>
-      <div style="display:flex; flex-wrap:wrap; gap:10px;">
-        <button type="button" class="btn" onclick="navigate('builder')">+ Custom Your Package</button>
-        <button type="button" class="btn btn-outline" onclick="navigate('customers')">+ Add Customer</button>
-        <butto
+    el.innerHTML =
+      '<div class="grid-4">' +
+        '<div class="stat-card"><div class="stat-label">Total Quotations</div><div class="stat-val">' + db.quotations.length + '</div><div class="stat-sub">' + pendingApproval + ' Pending Approval</div></div>' +
+        '<div class="stat-card"><div class="stat-label">Confirmed Bookings</div><div class="stat-val">' + confirmedBookings + '</div><div class="stat-sub">' + upcoming.length + ' Active Events</div></div>' +
+        (isAdmin() ?
+          '<div class="stat-card"><div class="stat-label">Revenue Received</div><div class="stat-val" style="color:var(--green)">' + fmtMoney(receivedSum) + '</div><div class="stat-sub">Cash Collected</div></div>' +
+          '<div class="stat-card"><div class="stat-label">Net Cash Profit</div><div class="stat-val" style="color:var(--gold)">' + fmtMoney(receivedSum - expenseSum) + '</div><div class="stat-sub">Expenses: ' + fmtMoney(expenseSum) + '</div></div>'
+        :
+          '<div class="stat-card"><div class="stat-label">Services</div><div class="stat-val">' + db.services.length + '</div><div class="stat-sub">Catalogue Items</div></div>' +
+          '<div class="stat-card"><div class="stat-label">Customers</div><div class="stat-val">' + db.c
