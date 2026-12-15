@@ -9,42 +9,33 @@
     --bg: #0a0a0c; --panel: #131317; --panel-2: #1a1a20;
     --gold: #d8b56d; --gold-dark: #9e7d3b;
     --text: #f5f2eb; --muted: #9e988c; --line: #2d2922;
-    --green: #2ecc71; --red: #e74c3c; --orange: #f39c12; --blue: #3498db;
+    --green: #2ecc71; --red: #e74c3c; --orange: #f39c12;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.5; overflow-x: hidden; }
   button, input, select, textarea { font-family: inherit; }
 
-  #loginScreen { min-height: 100vh; display: flex; align-items: center; justify-content: center; background: radial-gradient(circle at top, #241f15 0%, #0a0a0c 60%); padding: 20px; }
-  .login-card { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 36px 28px; width: 100%; max-width: 400px; text-align: center; box-shadow: 0 20px 50px rgba(0,0,0,0.7); }
-  .fs-emblem { width: 64px; height: 64px; margin: 0 auto 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 8px; border: 2px solid var(--gold); border-radius: 14px; }
-  .fs-emblem span { background: var(--gold); border-radius: 3px; }
-  .fs-emblem span:nth-child(2), .fs-emblem span:nth-child(3) { background: transparent; border: 1.5px solid var(--gold); }
-  .login-card h1 { color: var(--gold); font-size: 22px; letter-spacing: 2px; margin-bottom: 4px; }
-  .login-card p { color: var(--muted); font-size: 13px; margin-bottom: 24px; }
-
-  #appShell { display: none; min-height: 100vh; }
+  #appShell { display: flex; min-height: 100vh; }
   .sidebar { position: fixed; top: 0; left: 0; bottom: 0; width: 250px; background: var(--panel); border-right: 1px solid var(--line); display: flex; flex-direction: column; z-index: 100; transition: transform 0.25s ease; }
   .brand-box { padding: 18px 20px; border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 12px; }
   .brand-mini { width: 36px; height: 36px; display: grid; grid-template-columns: 1fr 1fr; gap: 2px; padding: 5px; border: 1.5px solid var(--gold); border-radius: 8px; flex-shrink: 0; }
   .brand-mini span { background: var(--gold); border-radius: 1.5px; }
   .brand-mini span:nth-child(2), .brand-mini span:nth-child(3) { background: transparent; border: 1px solid var(--gold); }
   .brand-title { font-weight: 800; font-size: 14px; color: var(--gold); letter-spacing: 1px; }
-  .brand-role { font-size: 11px; color: var(--muted); text-transform: uppercase; }
+  .brand-sub { font-size: 11px; color: var(--muted); }
 
   .nav-list { flex: 1; overflow-y: auto; padding: 12px 10px; }
   .nav-item { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 10px; color: var(--muted); font-size: 13.5px; font-weight: 500; cursor: pointer; margin-bottom: 4px; }
   .nav-item:hover { background: var(--panel-2); color: var(--text); }
   .nav-item.active { background: rgba(216,181,109,0.14); color: var(--gold); font-weight: 700; border-left: 3px solid var(--gold); }
-  .sidebar-footer { padding: 14px; border-top: 1px solid var(--line); }
 
-  .main-wrap { margin-left: 250px; min-height: 100vh; display: flex; flex-direction: column; }
+  .main-wrap { flex: 1; margin-left: 250px; min-height: 100vh; display: flex; flex-direction: column; }
   .topbar { position: sticky; top: 0; z-index: 50; background: rgba(10,10,12,0.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); padding: 14px 24px; display: flex; justify-content: space-between; align-items: center; }
   .menu-btn { display: none; background: var(--panel-2); border: 1px solid var(--line); color: var(--gold); padding: 7px 12px; border-radius: 8px; cursor: pointer; font-size: 18px; }
   .page-title { font-size: 18px; font-weight: 700; color: var(--gold); }
   .content { padding: 24px; max-width: 1350px; width: 100%; margin: 0 auto; }
 
-  .btn { background: var(--gold); color: #141008; border: 1px solid var(--gold); padding: 10px 16px; border-radius: 9px; font-weight: 700; font-size: 13.5px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+  .btn { background: var(--gold); color: #141008; border: 1px solid var(--gold); padding: 9px 16px; border-radius: 9px; font-weight: 700; font-size: 13px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
   .btn:hover { filter: brightness(1.08); }
   .btn-outline { background: transparent; color: var(--gold); }
   .btn-danger { background: rgba(231,76,60,0.15); color: #ff6b5b; border-color: #e74c3c; }
@@ -83,9 +74,6 @@
   .alert-warn { border-left-color: var(--red); background: rgba(231,76,60,0.12); color: #ff8a7e; }
   .alert-ok { border-left-color: var(--green); background: rgba(46,204,113,0.12); color: #6be89e; }
 
-  .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.8); display: none; align-items: center; justify-content: center; z-index: 200; padding: 16px; }
-  .modal-box { background: var(--panel); border: 1px solid var(--gold-dark); border-radius: 16px; max-width: 780px; width: 100%; max-height: 90vh; overflow-y: auto; padding: 22px; }
-
   #printArea { display: none; }
   @media print {
     body * { visibility: hidden; }
@@ -102,40 +90,16 @@
 </head>
 <body>
 
-<div id="loginScreen">
-  <div class="login-card">
-    <div class="fs-emblem"><span></span><span></span><span></span><span></span></div>
-    <h1>FOUR SQUARE EVENTS</h1>
-    <p>Event Management &amp; Custom Package Builder</p>
-    <div class="form-group">
-      <label>Select Role / Username</label>
-      <select id="loginRole">
-        <option value="admin">Admin (Full Access)</option>
-        <option value="staff">Staff (Sales &amp; Custom Packages)</option>
-      </select>
-    </div>
-    <div class="form-group">
-      <label>PIN Code (Admin: 1234 | Staff: 1111)</label>
-      <input type="text" id="loginPin" placeholder="Enter PIN" value="1234">
-    </div>
-    <button type="button" id="loginBtn" class="btn" style="width:100%; margin-top:8px;">Login to Workspace</button>
-    <div id="loginMsg" style="color:#ff8a7e; font-size:12px; margin-top:10px;"></div>
-  </div>
-</div>
-
 <div id="appShell">
   <aside class="sidebar" id="sidebar">
     <div class="brand-box">
       <div class="brand-mini"><span></span><span></span><span></span><span></span></div>
       <div>
         <div class="brand-title">FOUR SQUARE</div>
-        <div class="brand-role" id="roleBadge">ADMIN PANEL</div>
+        <div class="brand-sub">Events Workspace</div>
       </div>
     </div>
     <div class="nav-list" id="navMenu"></div>
-    <div class="sidebar-footer">
-      <button type="button" id="logoutBtn" class="btn btn-outline" style="width:100%;">Logout</button>
-    </div>
   </aside>
 
   <div class="main-wrap">
@@ -145,7 +109,6 @@
         <div class="page-title" id="pageHeading">Dashboard</div>
       </div>
       <div style="display:flex; gap:8px; align-items:center;">
-        <span class="badge badge-gold" id="topUserTag">ADMIN</span>
         <button type="button" id="quickBuilderBtn" class="btn btn-sm">+ Custom Package</button>
       </div>
     </header>
@@ -153,9 +116,6 @@
   </div>
 </div>
 
-<div class="modal-backdrop" id="modalBackdrop">
-  <div class="modal-box" id="modalContent"></div>
-</div>
 <div id="printArea"></div>
 
 <script>
@@ -166,7 +126,7 @@
     }).catch(function() {});
   }
 
-  var STORAGE_KEY = 'fse_erp_v3';
+  var STORAGE_KEY = 'fse_direct_v1';
 
   var defaultData = {
     settings: {
@@ -236,7 +196,6 @@
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(db)); } catch (e) {}
   }
 
-  var currentUser = null;
   var currentPage = 'dashboard';
   var builderCart = { customerId: '', eventCategory: 'Baby Shower', eventDate: '', venue: '', budget: '', discount: 0, items: [] };
 
@@ -247,52 +206,23 @@
     return p.length === 3 ? (p[2] + '-' + p[1] + '-' + p[0]) : d;
   }
   function uid(p) { return p + '_' + Math.random().toString(36).slice(2, 8); }
-  function isAdmin() { return currentUser === 'admin'; }
-
-  function handleLogin() {
-    var msgEl = document.getElementById('loginMsg');
-    try {
-      var role = document.getElementById('loginRole').value;
-      var pin = String(document.getElementById('loginPin').value || '').trim();
-      if ((role === 'admin' && pin === '1234') || (role === 'staff' && pin === '1111')) {
-        msgEl.innerText = '';
-        currentUser = role;
-        document.getElementById('loginScreen').style.display = 'none';
-        document.getElementById('appShell').style.display = 'block';
-        document.getElementById('roleBadge').innerText = role === 'admin' ? 'ADMIN PANEL' : 'STAFF PANEL';
-        document.getElementById('topUserTag').innerText = role.toUpperCase();
-        renderNav();
-        navigate('dashboard');
-      } else {
-        msgEl.innerText = 'Invalid PIN! Use 1234 for Admin or 1111 for Staff.';
-      }
-    } catch (err) {
-      msgEl.innerText = 'Error: ' + err.message;
-    }
-  }
-
-  function logout() {
-    currentUser = null;
-    document.getElementById('appShell').style.display = 'none';
-    document.getElementById('loginScreen').style.display = 'flex';
-  }
 
   var navItems = [
-    { id: 'dashboard', label: 'Dashboard', adminOnly: false },
-    { id: 'builder', label: 'Custom Your Package', adminOnly: false },
-    { id: 'catalogue', label: 'Service Catalogue', adminOnly: false },
-    { id: 'packages', label: 'Packages', adminOnly: false },
-    { id: 'quotations', label: 'Quotations', adminOnly: false },
-    { id: 'bookings', label: 'Bookings', adminOnly: false },
-    { id: 'customers', label: 'Customers', adminOnly: false },
-    { id: 'payments', label: 'Payments', adminOnly: true },
-    { id: 'expenses', label: 'Expenses & P&L', adminOnly: true },
-    { id: 'settings', label: 'Settings & Backup', adminOnly: true }
+    { id: 'dashboard', label: 'Dashboard' },
+    { id: 'builder', label: 'Custom Your Package' },
+    { id: 'catalogue', label: 'Service Catalogue' },
+    { id: 'packages', label: 'Packages' },
+    { id: 'quotations', label: 'Quotations' },
+    { id: 'bookings', label: 'Bookings' },
+    { id: 'customers', label: 'Customers' },
+    { id: 'payments', label: 'Payments' },
+    { id: 'expenses', label: 'Expenses & P&L' },
+    { id: 'settings', label: 'Settings & Backup' }
   ];
 
   function renderNav() {
     var list = document.getElementById('navMenu');
-    list.innerHTML = navItems.filter(function(i) { return !i.adminOnly || isAdmin(); }).map(function(i) {
+    list.innerHTML = navItems.map(function(i) {
       return '<div class="nav-item ' + (currentPage === i.id ? 'active' : '') + '" data-page="' + i.id + '"><span>' + i.label + '</span></div>';
     }).join('');
     var els = list.querySelectorAll('.nav-item');
@@ -323,7 +253,6 @@
   }
 
   function renderDashboard(el) {
-    var pendingApproval = db.quotations.filter(function(q) { return q.status === 'Admin Approval Pending'; }).length;
     var confirmedBookings = db.bookings.filter(function(b) { return b.status === 'Confirmed'; }).length;
     var upcoming = db.bookings.filter(function(b) { return b.status !== 'Cancelled' && b.status !== 'Completed'; });
     var receivedSum = db.payments.reduce(function(s, p) { return s + Number(p.amount || 0); }, 0);
@@ -331,11 +260,60 @@
 
     el.innerHTML =
       '<div class="grid-4">' +
-        '<div class="stat-card"><div class="stat-label">Total Quotations</div><div class="stat-val">' + db.quotations.length + '</div><div class="stat-sub">' + pendingApproval + ' Pending Approval</div></div>' +
+        '<div class="stat-card"><div class="stat-label">Total Quotations</div><div class="stat-val">' + db.quotations.length + '</div><div class="stat-sub">Ready to Book</div></div>' +
         '<div class="stat-card"><div class="stat-label">Confirmed Bookings</div><div class="stat-val">' + confirmedBookings + '</div><div class="stat-sub">' + upcoming.length + ' Active Events</div></div>' +
-        (isAdmin() ?
-          '<div class="stat-card"><div class="stat-label">Revenue Received</div><div class="stat-val" style="color:var(--green)">' + fmtMoney(receivedSum) + '</div><div class="stat-sub">Cash Collected</div></div>' +
-          '<div class="stat-card"><div class="stat-label">Net Cash Profit</div><div class="stat-val" style="color:var(--gold)">' + fmtMoney(receivedSum - expenseSum) + '</div><div class="stat-sub">Expenses: ' + fmtMoney(expenseSum) + '</div></div>'
-        :
-          '<div class="stat-card"><div class="stat-label">Services</div><div class="stat-val">' + db.services.length + '</div><div class="stat-sub">Catalogue Items</div></div>' +
-          '<div class="stat-card"><div class="stat-label">Customers</div><div class="stat-val">' + db.c
+        '<div class="stat-card"><div class="stat-label">Revenue Received</div><div class="stat-val" style="color:var(--green)">' + fmtMoney(receivedSum) + '</div><div class="stat-sub">Cash Collected</div></div>' +
+        '<div class="stat-card"><div class="stat-label">Net Cash Profit</div><div class="stat-val" style="color:var(--gold)">' + fmtMoney(receivedSum - expenseSum) + '</div><div class="stat-sub">Expenses: ' + fmtMoney(expenseSum) + '</div></div>' +
+      '</div>' +
+      '<div class="card"><div class="card-header"><span class="card-title">Quick Actions</span></div>' +
+      '<div style="display:flex;flex-wrap:wrap;gap:10px">' +
+      '<button type="button" class="btn" id="dashBuildBtn">+ Custom Your Package</button>' +
+      '<button type="button" class="btn btn-outline" id="dashCustBtn">+ Add Customer</button>' +
+      '<button type="button" class="btn btn-outline" id="dashQuoteBtn">Quotations</button>' +
+      '<button type="button" class="btn btn-outline" id="dashBookBtn">Bookings</button>' +
+      '</div></div>';
+
+    document.getElementById('dashBuildBtn').onclick = function() { navigate('builder'); };
+    document.getElementById('dashCustBtn').onclick = function() { navigate('customers'); };
+    document.getElementById('dashQuoteBtn').onclick = function() { navigate('quotations'); };
+    document.getElementById('dashBookBtn').onclick = function() { navigate('bookings'); };
+  }
+
+  function renderBuilder(el) {
+    var subtotal = builderCart.items.reduce(function(s, i) { return s + (i.unitPrice * i.qty); }, 0);
+    var discount = Number(builderCart.discount || 0);
+    var finalTotal = Math.max(0, subtotal - discount);
+    var budgetVal = Number(builderCart.budget || 0);
+    var rem = budgetVal - finalTotal;
+
+    var budgetAlert = '';
+    if (budgetVal > 0) {
+      budgetAlert = rem < 0
+        ? '<div class="alert alert-warn">Budget Exceeded by ' + fmtMoney(Math.abs(rem)) + ' (Target: ' + fmtMoney(budgetVal) + ' | Total: ' + fmtMoney(finalTotal) + ')</div>'
+        : '<div class="alert alert-ok">Within Budget! Remaining: ' + fmtMoney(rem) + '</div>';
+    }
+
+    el.innerHTML =
+      '<div class="card"><div class="card-header"><span class="card-title">1. Customer &amp; Event Details</span></div>' +
+      '<div class="grid-4">' +
+      '<div class="form-group"><label>Customer *</label><select id="bCust"><option value="">-- Select --</option>' + db.customers.map(function(c){ return '<option value="' + c.id + '"' + (builderCart.customerId===c.id?' selected':'') + '>' + c.name + ' (' + c.phone + ')</option>'; }).join('') + '</select></div>' +
+      '<div class="form-group"><label>Event Category</label><select id="bCat">' + db.categories.filter(function(c){return c.active;}).map(function(c){ return '<option value="' + c.name + '"' + (builderCart.eventCategory===c.name?' selected':'') + '>' + c.name + '</option>'; }).join('') + '</select></div>' +
+      '<div class="form-group"><label>Event Date</label><input type="date" id="bDate" value="' + builderCart.eventDate + '"></div>' +
+      '<div class="form-group"><label>Venue</label><input type="text" id="bVenue" value="' + builderCart.venue + '" placeholder="Hall / Location"></div>' +
+      '</div>' +
+      '<div class="form-group"><label style="color:var(--gold);font-weight:700">Set Your Event Budget (₹)</label><input type="number" id="bBudget" value="' + builderCart.budget + '" placeholder="e.g. 25000"></div></div>' +
+      budgetAlert +
+      '<div class="grid-2">' +
+      '<div class="card"><div class="card-header"><span class="card-title">2. Select Services</span></div>' +
+      db.services.map(function(s){
+        return '<div style="border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:8px"><div><strong>' + s.name + '</strong><div style="font-size:12px;color:var(--muted)">' + s.cat + ' • ' + fmtMoney(s.sell) + '</div></div><button type="button" class="btn btn-sm addSrvBtn" data-id="' + s.id + '">+ Add</button></div>';
+      }).join('') + '</div>' +
+      '<div class="card"><div class="card-header"><span class="card-title">3. Package Cart (' + builderCart.items.length + ')</span></div>' +
+      '<div class="table-wrap"><table><tr><th>Item</th><th>Qty</th><th>Total</th><th></th></tr>' +
+      builderCart.items.map(function(it, idx){
+        return '<tr><td>' + it.name + '</td><td>' + it.qty + '</td><td>' + fmtMoney(it.unitPrice*it.qty) + '</td><td><button type="button" class="btn btn-sm btn-danger rmItemBtn" data-idx="' + idx + '">X</button></td></tr>';
+      }).join('') +
+      '</table></div>' +
+      '<div class="form-group" style="margin-top:12px"><label>Discount (₹)</label><input type="number" id="bDisc" value="' + builderCart.discount + '"></div>' +
+      '<div style="font-size:16px;color:var(--gold);font-weight:800;margin:10px 0">Final Total: ' + fmtMoney(finalTotal) + '</div>' +
+      '<button type="button" class="btn" style="width:100%
