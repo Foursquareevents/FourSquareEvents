@@ -3,469 +3,342 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Four Square Events | Event & Quotation App</title>
+<title>Four Square Events</title>
 <style>
   :root {
-    --bg: #0b0b0e;
-    --card: #15151a;
-    --card-2: #1e1e25;
-    --gold: #d8b56d;
-    --gold-dim: #9a7b3c;
-    --text: #f5f2eb;
-    --muted: #a19b8e;
-    --line: #2e2a22;
-    --green: #2ecc71;
-    --red: #e74c3c;
+    --bg: #0b0b0e; --card: #15151a; --card2: #1f1f27;
+    --gold: #d8b56d; --text: #f5f2eb; --muted: #a19b8e;
+    --line: #2e2a22; --green: #2ecc71; --red: #e74c3c;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    line-height: 1.5;
-    padding-bottom: 50px;
-  }
-  header {
-    background: #111115;
-    border-bottom: 1px solid var(--line);
-    padding: 14px 18px;
-    position: sticky;
-    top: 0;
-    z-index: 50;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 10px;
-  }
-  .brand {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    cursor: pointer;
-  }
-  .logo-box {
-    width: 34px; height: 34px;
-    display: grid; grid-template-columns: 1fr 1fr; gap: 3px;
-    padding: 5px; border: 1.5px solid var(--gold); border-radius: 8px;
-  }
-  .logo-box span { background: var(--gold); border-radius: 1.5px; }
-  .logo-box span:nth-child(2), .logo-box span:nth-child(3) {
-    background: transparent; border: 1px solid var(--gold);
-  }
-  .brand h1 { font-size: 16px; color: var(--gold); letter-spacing: 1.2px; }
-  .nav-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
-  .tab-btn {
-    background: var(--card-2);
-    color: var(--muted);
-    border: 1px solid var(--line);
-    padding: 7px 12px;
-    border-radius: 8px;
-    font-size: 12.5px;
-    font-weight: 600;
-    cursor: pointer;
-  }
-  .tab-btn.active {
-    background: var(--gold);
-    color: #141008;
-    border-color: var(--gold);
-  }
-
-  .container { max-width: 1050px; margin: 0 auto; padding: 20px 16px; }
-  .section-title { font-size: 19px; color: var(--gold); margin-bottom: 6px; }
-  .section-sub { font-size: 13px; color: var(--muted); margin-bottom: 18px; }
-
-  /* 5 Event Cards */
-  .event-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-    gap: 14px;
-  }
-  .event-card {
-    background: linear-gradient(145deg, #18181f, #111116);
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    padding: 22px 16px;
-    text-align: center;
-    cursor: pointer;
-    transition: transform 0.15s, border-color 0.15s;
-  }
-  .event-card:hover {
-    transform: translateY(-3px);
-    border-color: var(--gold);
-  }
-  .event-icon { font-size: 30px; margin-bottom: 10px; }
-  .event-name { font-size: 15px; font-weight: 700; color: var(--gold); }
-  .event-desc { font-size: 12px; color: var(--muted); margin-top: 4px; }
-
-  /* Panels & Cards */
-  .card {
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    padding: 16px;
-    margin-bottom: 16px;
-  }
-  .card-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 12px;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
-  .card-head h3 { font-size: 15px; color: var(--gold); }
-
-  .pkg-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 12px;
-  }
-  .pkg-box {
-    background: var(--card-2);
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    padding: 14px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-  }
-  .pkg-box.selected { border: 2px solid var(--gold); }
-  .pkg-title { font-size: 15px; font-weight: 700; color: var(--text); }
-  .pkg-price { font-size: 19px; font-weight: 800; color: var(--gold); margin: 6px 0; }
-  .pkg-items { font-size: 12px; color: var(--muted); margin-bottom: 12px; padding-left: 16px; }
-
-  .srv-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-    padding: 10px 0;
-    border-bottom: 1px solid var(--line);
-  }
-  .srv-row:last-child { border-bottom: none; }
-
-  .btn {
-    background: var(--gold);
-    color: #141008;
-    border: 1px solid var(--gold);
-    padding: 9px 14px;
-    border-radius: 8px;
-    font-weight: 700;
-    font-size: 13px;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-  }
-  .btn-outline { background: transparent; color: var(--gold); }
-  .btn-green { background: var(--green); color: #08180e; border-color: var(--green); }
-  .btn-red { background: rgba(231,76,60,0.15); color: #ff7666; border-color: var(--red); }
+  body { background: var(--bg); color: var(--text); font-family: Arial, sans-serif; line-height: 1.5; padding-bottom: 50px; }
+  header { background: #111115; border-bottom: 1px solid var(--line); padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+  .brand { font-size: 16px; font-weight: bold; color: var(--gold); cursor: pointer; }
+  .tabs { display: flex; gap: 6px; }
+  .tab { background: var(--card2); color: var(--muted); border: 1px solid var(--line); padding: 7px 11px; border-radius: 7px; font-size: 12px; font-weight: bold; cursor: pointer; }
+  .tab.active { background: var(--gold); color: #111; border-color: var(--gold); }
+  #statusBar { background: #142419; color: #2ecc71; font-size: 11.5px; padding: 5px 16px; border-bottom: 1px solid var(--line); }
+  .wrap { max-width: 1000px; margin: 0 auto; padding: 18px 14px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-top: 14px; }
+  .ev-card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px 14px; text-align: center; cursor: pointer; }
+  .ev-card:active, .ev-card:hover { border-color: var(--gold); background: var(--card2); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 15px; margin-bottom: 14px; }
+  .pkg-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin-top: 10px; }
+  .pkg { background: var(--card2); border: 1px solid var(--line); border-radius: 10px; padding: 13px; }
+  .pkg.sel { border: 2px solid var(--gold); }
+  .btn { background: var(--gold); color: #111; border: none; padding: 9px 14px; border-radius: 8px; font-weight: bold; font-size: 13px; cursor: pointer; }
+  .btn-out { background: transparent; color: var(--gold); border: 1px solid var(--gold); }
+  .btn-grn { background: var(--green); color: #08180e; }
+  .btn-red { background: var(--red); color: #fff; }
   .btn-sm { padding: 5px 10px; font-size: 12px; }
-
-  .form-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 12px;
-  }
+  .row { display: flex; justify-content: space-between; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--line); gap: 8px; }
+  .fgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin: 10px 0; }
   label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
-  input, select {
-    width: 100%;
-    background: var(--card-2);
-    border: 1px solid var(--line);
-    color: var(--text);
-    padding: 9px 11px;
-    border-radius: 8px;
-    font-size: 13.5px;
-    outline: none;
-  }
-  input:focus, select:focus { border-color: var(--gold); }
-
-  table { width: 100%; border-collapse: collapse; font-size: 13px; }
-  th, td { padding: 9px 8px; border-bottom: 1px solid var(--line); text-align: left; }
+  input { width: 100%; background: var(--card2); border: 1px solid var(--line); color: var(--text); padding: 8px 10px; border-radius: 7px; font-size: 13px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 8px; }
+  th, td { padding: 8px 6px; border-bottom: 1px solid var(--line); text-align: left; }
   th { color: var(--gold); }
-
   #printArea { display: none; }
   @media print {
     body * { visibility: hidden; }
     #printArea, #printArea * { visibility: visible; }
-    #printArea {
-      display: block !important;
-      position: absolute; left: 0; top: 0; width: 100%;
-      background: #fff !important; color: #111 !important;
-      padding: 20px;
-    }
+    #printArea { display: block !important; position: absolute; left: 0; top: 0; width: 100%; background: #fff !important; color: #000 !important; padding: 20px; }
   }
 </style>
 </head>
 <body>
 
 <header>
-  <div class="brand" id="homeLogoBtn">
-    <div class="logo-box"><span></span><span></span><span></span><span></span></div>
-    <h1>FOUR SQUARE EVENTS</h1>
-  </div>
-  <div class="nav-tabs">
-    <button type="button" class="tab-btn active" data-view="home">Events</button>
-    <button type="button" class="tab-btn" data-view="quotes">Saved Quotations</button>
-    <button type="button" class="tab-btn" data-view="prices">Manage Prices</button>
+  <div class="brand" onclick="goTab('home')">FOUR SQUARE EVENTS</div>
+  <div class="tabs">
+    <button type="button" class="tab active" id="t_home" onclick="goTab('home')">Events</button>
+    <button type="button" class="tab" id="t_quotes" onclick="goTab('quotes')">Saved Quotes</button>
+    <button type="button" class="tab" id="t_prices" onclick="goTab('prices')">Manage Prices</button>
   </div>
 </header>
-
-<div class="container" id="appView"></div>
+<div id="statusBar">Loading script...</div>
+<div class="wrap" id="app"></div>
 <div id="printArea"></div>
 
 <script>
-(function() {
-  var DB_KEY = 'fse_simple_app_v1';
+window.onerror = function(msg, url, line) {
+  var sb = document.getElementById('statusBar');
+  if (sb) { sb.style.background = '#3b1414'; sb.style.color = '#ff8a8a'; sb.innerText = 'Error line ' + line + ': ' + msg; }
+};
 
-  var defaultDB = {
-    events: [
-      { id: 'baby-shower', name: 'Baby Shower', icon: '🤰', desc: 'Traditional & modern Seemantham decor' },
-      { id: 'name-ceremony', name: 'Name Ceremony', icon: '👶', desc: 'Cradle setup, floral stage & photography' },
-      { id: 'birthday-party', name: 'Birthday Party', icon: '🎂', desc: 'Theme balloons, backdrop, cake & fun' },
-      { id: 'shop-opening', name: 'New Shop Opening', icon: ' ribbon / 🏪', icon: '🏪', desc: 'Grand entrance arch, garlands & sound' },
-      { id: 'house-warming', name: 'House Warming', icon: '🏡', desc: 'Grihapravesam traditional floral & lights' }
-    ],
-    packages: [
-      { id: 'p1', eventId: 'baby-shower', name: 'Basic Baby Shower', price: 12000, items: ['Backdrop Frame & Drapes', 'Balloon Arch', 'Welcome Board'] },
-      { id: 'p2', eventId: 'baby-shower', name: 'Standard Baby Shower', price: 22000, items: ['Premium Floral Backdrop', 'Candid Photography', 'LED Lights', 'Welcome Board'] },
-      { id: 'p3', eventId: 'baby-shower', name: 'Premium Baby Shower', price: 35000, items: ['Luxury Theme Stage', 'Photo + Highlight Video', 'Cold Pyro Entry', 'Return Gifts (25 Nos)'] },
+var DB_KEY = 'fse_clean_v1';
+var defaultData = {
+  events: [
+    { id: 'baby', name: 'Baby Shower', desc: 'Seemantham stage & floral decor' },
+    { id: 'naming', name: 'Name Ceremony', desc: 'Cradle setup & photography' },
+    { id: 'birthday', name: 'Birthday Party', desc: 'Theme balloons, backdrop & cake' },
+    { id: 'shop', name: 'New Shop Opening', desc: 'Entrance arch, garlands & sound' },
+    { id: 'house', name: 'House Warming', desc: 'Traditional floral & lighting' }
+  ],
+  packages: [
+    { id: 'p1', ev: 'baby', name: 'Basic Baby Shower', price: 12000, items: 'Backdrop + Balloon Arch + Welcome Board' },
+    { id: 'p2', ev: 'baby', name: 'Standard Baby Shower', price: 22000, items: 'Floral Stage + Candid Photo + LED Lights' },
+    { id: 'p3', ev: 'baby', name: 'Premium Baby Shower', price: 35000, items: 'Luxury Stage + Photo & Video + Cold Pyro' },
+    { id: 'p4', ev: 'naming', name: 'Basic Name Ceremony', price: 10000, items: 'Decorated Cradle + Balloon Backdrop' },
+    { id: 'p5', ev: 'naming', name: 'Standard Name Ceremony', price: 19500, items: 'Floral Cradle + Photography + Name Board' },
+    { id: 'p6', ev: 'naming', name: 'Premium Name Ceremony', price: 32000, items: 'Grand Stage + Photo & Video + Return Gifts' },
+    { id: 'p7', ev: 'birthday', name: 'Basic Birthday', price: 8500, items: 'Ring Backdrop + Balloons + 2Kg Cake' },
+    { id: 'p8', ev: 'birthday', name: 'Standard Birthday', price: 18000, items: '3D Theme Stage + Photo + 3Kg Cake' },
+    { id: 'p9', ev: 'birthday', name: 'Premium Birthday', price: 30000, items: 'Grand Stage + Photo & Reel + DJ + Pyro' },
+    { id: 'p10', ev: 'shop', name: 'Basic Shop Opening', price: 9000, items: 'Entrance Balloon Arch + Ribbon Stand + Garlands' },
+    { id: 'p11', ev: 'shop', name: 'Standard Shop Opening', price: 17500, items: 'Grand Entrance Decor + Photo + Sound & Mic' },
+    { id: 'p12', ev: 'shop', name: 'Premium Shop Opening', price: 28000, items: 'Full Facade Decor + Photo & Reel + DJ + Pyro' },
+    { id: 'p13', ev: 'house', name: 'Basic House Warming', price: 11000, items: 'Main Door Floral Toran + Banana & Mango Leaves' },
+    { id: 'p14', ev: 'house', name: 'Standard House Warming', price: 21000, items: 'Full Elevation Flower & Lights + Photography' },
+    { id: 'p15', ev: 'house', name: 'Premium House Warming', price: 34000, items: 'Luxury Floral & Serial Lights + Photo & Video' }
+  ],
+  services: [
+    { id: 's1', name: 'Theme Stage Backdrop', price: 10000 },
+    { id: 's2', name: 'Organic Balloon Garland', price: 4500 },
+    { id: 's3', name: 'Candid Photography (4 Hrs)', price: 8500 },
+    { id: 's4', name: 'Videography + Highlight Reel', price: 10000 },
+    { id: 's5', name: 'Custom Theme Cake (3 Kg)', price: 4000 },
+    { id: 's6', name: 'Welcome Board & Easel', price: 1500 },
+    { id: 's7', name: 'Cold Pyro & Fog Entry', price: 3500 },
+    { id: 's8', name: 'DJ & Sound System', price: 6000 }
+  ],
+  quotes: [],
+  seq: 1
+};
 
-      { id: 'p4', eventId: 'name-ceremony', name: 'Basic Naming Setup', price: 10000, items: ['Decorated Cradle', 'Pastel Balloon Backdrop', 'Welcome Stand'] },
-      { id: 'p5', eventId: 'name-ceremony', name: 'Standard Naming Ceremony', price: 19500, items: ['Floral Cradle + Backdrop', 'Photography (4 Hrs)', 'Name Reveal Board'] },
-      { id: 'p6', eventId: 'name-ceremony', name: 'Premium Naming Ceremony', price: 32000, items: ['Grand Stage & Cradle', 'Photo + Video', 'LED Wash Lights', 'Return Gifts (25 Nos)'] },
+var db;
+try {
+  var saved = JSON.parse(localStorage.getItem(DB_KEY));
+  db = saved && saved.events ? saved : JSON.parse(JSON.stringify(defaultData));
+} catch (e) {
+  db = JSON.parse(JSON.stringify(defaultData));
+}
 
-      { id: 'p7', eventId: 'birthday-party', name: 'Basic Birthday', price: 8500, items: ['Ring Backdrop + Balloons', '2 Kg Theme Cake', 'Welcome Board'] },
-      { id: 'p8', eventId: 'birthday-party', name: 'Standard Birthday', price: 18000, items: ['3D Theme Backdrop', 'Candid Photography', '3 Kg Custom Cake', 'LED Lights'] },
-      { id: 'p9', eventId: 'birthday-party', name: 'Premium Birthday', price: 30000, items: ['Grand Theme Stage', 'Photo + Video Reel', 'Cold Pyro + Fog', 'DJ & Sound'] },
+function save() {
+  try { localStorage.setItem(DB_KEY, JSON.stringify(db)); } catch (e) {}
+}
 
-      { id: 'p10', eventId: 'shop-opening', name: 'Basic Shop Opening', price: 9000, items: ['Entrance Balloon Arch', 'Ribbon Cutting Stand', 'Fresh Flower Garlands'] },
-      { id: 'p11', eventId: 'shop-opening', name: 'Standard Shop Opening', price: 17500, items: ['Grand Entrance Decor', 'Photography Coverage', 'PA Sound & Mic', 'Welcome Signage'] },
-      { id: 'p12', eventId: 'shop-opening', name: 'Premium Shop Opening', price: 28000, items: ['Full Facade Decor', 'Photo + Promo Reel', 'DJ Sound & Lighting', 'Cold Pyro Entry'] },
+var curTab = 'home';
+var selEv = 'baby';
+var selPkg = '';
+var cart = [];
+var disc = 0;
+var cName = '';
+var cPhone = '';
+var eDate = '';
+var eVenue = '';
 
-      { id: 'p13', eventId: 'house-warming', name: 'Basic House Warming', price: 11000, items: ['Main Door Floral Toran', 'Banana Tree & Mango Leaves', 'Entrance Rangoli Decor'] },
-      { id: 'p14', eventId: 'house-warming', name: 'Standard House Warming', price: 21000, items: ['Full Elevation Flower & Lights', 'Photography Coverage', 'Entrance Arch'] },
-      { id: 'p15', eventId: 'house-warming', name: 'Premium House Warming', price: 34000, items: ['Luxury Floral & Serial Lights', 'Photo + Family Video', 'Return Gift Hampers (25 Nos)'] }
-    ],
-    services: [
-      { id: 's1', name: 'Theme Stage Backdrop', price: 10000 },
-      { id: 's2', name: 'Organic Balloon Garland', price: 4500 },
-      { id: 's3', name: 'Candid Photography (4 Hrs)', price: 8500 },
-      { id: 's4', name: 'Videography + Highlight Reel', price: 10000 },
-      { id: 's5', name: 'Custom Theme Cake (3 Kg)', price: 4000 },
-      { id: 's6', name: 'Welcome Board & Easel', price: 1500 },
-      { id: 's7', name: 'Cold Pyro & Fog Entry', price: 3500 },
-      { id: 's8', name: 'DJ & Sound System', price: 6000 },
-      { id: 's9', name: 'LED Stage Lighting Set', price: 3000 },
-      { id: 's10', name: 'Return Gifts Pack (25 Nos)', price: 5000 }
-    ],
-    quotations: [],
-    quoteSeq: 1
+function rs(n) { return 'Rs. ' + Number(n || 0).toLocaleString('en-IN'); }
+
+function goTab(t) {
+  curTab = t;
+  document.getElementById('t_home').className = 'tab' + (t === 'home' || t === 'build' ? ' active' : '');
+  document.getElementById('t_quotes').className = 'tab' + (t === 'quotes' ? ' active' : '');
+  document.getElementById('t_prices').className = 'tab' + (t === 'prices' ? ' active' : '');
+  draw();
+}
+
+function openEvent(id) {
+  selEv = id;
+  selPkg = '';
+  cart = [];
+  disc = 0;
+  curTab = 'build';
+  draw();
+}
+
+function pickPkg(id) {
+  selPkg = (selPkg === id) ? '' : id;
+  draw();
+}
+
+function addSrv(id) {
+  var s = db.services.find(function(x) { return x.id === id; });
+  if (!s) return;
+  var ex = cart.find(function(x) { return x.id === id; });
+  if (ex) ex.qty += 1;
+  else cart.push({ id: s.id, name: s.name, price: Number(s.price), qty: 1 });
+  draw();
+}
+
+function chgQty(id, delta) {
+  var idx = cart.findIndex(function(x) { return x.id === id; });
+  if (idx === -1) return;
+  cart[idx].qty += delta;
+  if (cart[idx].qty <= 0) cart.splice(idx, 1);
+  draw();
+}
+
+function getTotals() {
+  var pkgObj = db.packages.find(function(p) { return p.id === selPkg; });
+  var pTot = pkgObj ? Number(pkgObj.price) : 0;
+  var cTot = cart.reduce(function(sum, x) { return sum + (x.price * x.qty); }, 0);
+  var grand = Math.max(0, pTot + cTot - Number(disc || 0));
+  return { pkgObj: pkgObj, grand: grand };
+}
+
+function makeQuoteObj() {
+  var evObj = db.events.find(function(e) { return e.id === selEv; });
+  var t = getTotals();
+  var items = [];
+  if (t.pkgObj) items.push({ name: 'Package: ' + t.pkgObj.name + ' (' + t.pkgObj.items + ')', qty: 1, amt: Number(t.pkgObj.price) });
+  cart.forEach(function(c) { items.push({ name: c.name, qty: c.qty, amt: c.price * c.qty }); });
+  return {
+    no: 'FSE/2026/' + String(db.seq).padStart(3, '0'),
+    evName: evObj ? evObj.name : '',
+    cust: cName.trim() || 'Customer',
+    phone: cPhone.trim(),
+    date: eDate,
+    venue: eVenue.trim(),
+    items: items,
+    disc: Number(disc || 0),
+    total: t.grand
   };
+}
 
-  function loadDB() {
-    try {
-      var saved = JSON.parse(localStorage.getItem(DB_KEY));
-      if (!saved) return JSON.parse(JSON.stringify(defaultDB));
-      return {
-        events: defaultDB.events,
-        packages: Array.isArray(saved.packages) ? saved.packages : defaultDB.packages,
-        services: Array.isArray(saved.services) ? saved.services : defaultDB.services,
-        quotations: Array.isArray(saved.quotations) ? saved.quotations : [],
-        quoteSeq: Number(saved.quoteSeq || 1)
-      };
-    } catch (e) {
-      return JSON.parse(JSON.stringify(defaultDB));
-    }
-  }
+function saveQuote() {
+  var q = makeQuoteObj();
+  if (q.items.length === 0) return alert('Select a package or at least one service first!');
+  db.seq += 1;
+  db.quotes.unshift(q);
+  save();
+  alert('Saved Quotation ' + q.no);
+  goTab('quotes');
+}
 
-  var db = loadDB();
-  function saveDB() {
-    try { localStorage.setItem(DB_KEY, JSON.stringify(db)); } catch (e) {}
-  }
+function shareWA(q) {
+  if (!q) q = makeQuoteObj();
+  if (q.items.length === 0) return alert('Select a package or service first!');
+  var lines = q.items.map(function(i) { return '- ' + i.name + ' (x' + i.qty + ') = ' + rs(i.amt); }).join('\n');
+  var msg = '*FOUR SQUARE EVENTS*\nQuotation: ' + q.no + '\nCustomer: ' + q.cust + '\nEvent: ' + q.evName + (q.date ? '\nDate: ' + q.date : '') + (q.venue ? '\nVenue: ' + q.venue : '') + '\n\n' + lines + (q.disc > 0 ? '\nDiscount: -' + rs(q.disc) : '') + '\n\n*Total: ' + rs(q.total) + '*';
+  var ph = (q.phone || '').replace(/\D/g, '');
+  var url = ph.length >= 10 ? ('https://wa.me/91' + ph.slice(-10) + '?text=' + encodeURIComponent(msg)) : ('https://wa.me/?text=' + encodeURIComponent(msg));
+  window.open(url, '_blank');
+}
 
-  var state = {
-    view: 'home', // 'home' | 'builder' | 'quotes' | 'prices'
-    selectedEventId: 'baby-shower',
-    selectedPkgId: '',
-    customCart: [], // { id, name, qty, price }
-    discount: 0,
-    custName: '',
-    custPhone: '',
-    eventDate: '',
-    venue: ''
-  };
+function printQuote(q) {
+  if (!q) q = makeQuoteObj();
+  if (q.items.length === 0) return alert('Select a package or service first!');
+  var rows = q.items.map(function(i) { return '<tr><td style="padding:6px;border-bottom:1px solid #ccc">' + i.name + '</td><td style="padding:6px;border-bottom:1px solid #ccc">' + i.qty + '</td><td style="padding:6px;border-bottom:1px solid #ccc">' + rs(i.amt) + '</td></tr>'; }).join('');
+  document.getElementById('printArea').innerHTML = '<div style="border:2px solid #9a7b3c;padding:20px"><h2>FOUR SQUARE EVENTS - QUOTATION</h2><p>No: ' + q.no + ' | Customer: ' + q.cust + ' | Phone: ' + q.phone + '</p><p>Event: ' + q.evName + ' | Date: ' + (q.date || '-') + ' | Venue: ' + (q.venue || '-') + '</p><table style="width:100%;border-collapse:collapse;margin:12px 0"><tr><th style="text-align:left;border-bottom:2px solid #000">Item</th><th style="text-align:left;border-bottom:2px solid #000">Qty</th><th style="text-align:left;border-bottom:2px solid #000">Amount</th></tr>' + rows + '</table><h3>Grand Total: ' + rs(q.total) + '</h3></div>';
+  window.print();
+}
 
-  function money(n) { return '₹' + Number(n || 0).toLocaleString('en-IN'); }
-  function formatDate(d) {
-    if (!d) return '-';
-    var parts = d.split('-');
-    return parts.length === 3 ? (parts[2] + '-' + parts[1] + '-' + parts[0]) : d;
-  }
+function delQuote(idx) {
+  db.quotes.splice(idx, 1);
+  save();
+  draw();
+}
 
-  function switchView(viewName) {
-    state.view = viewName;
-    var tabs = document.querySelectorAll('.tab-btn');
-    for (var i = 0; i < tabs.length; i++) {
-      tabs[i].classList.toggle('active', tabs[i].getAttribute('data-view') === viewName);
-    }
-    render();
-  }
+function updatePkgPrice(idx, val) {
+  db.packages[idx].price = Number(val || 0);
+  save();
+}
 
-  function render() {
-    var root = document.getElementById('appView');
-    if (state.view === 'home') renderHome(root);
-    else if (state.view === 'builder') renderBuilder(root);
-    else if (state.view === 'quotes') renderQuotes(root);
-    else if (state.view === 'prices') renderPrices(root);
-  }
+function updateSrvPrice(idx, val) {
+  db.services[idx].price = Number(val || 0);
+  save();
+}
 
-  /* 1. HOME SCREEN: 5 EVENTS */
-  function renderHome(root) {
-    root.innerHTML =
-      '<h2 class="section-title">Select Event Type</h2>' +
-      '<p class="section-sub">Choose an event below to view ready-made packages &amp; build a custom quotation.</p>' +
-      '<div class="event-grid">' +
-      db.events.map(function(ev) {
-        return '<div class="event-card" data-ev="' + ev.id + '">' +
-          '<div class="event-icon">' + ev.icon + '</div>' +
-          '<div class="event-name">' + ev.name + '</div>' +
-          '<div class="event-desc">' + ev.desc + '</div>' +
-        '</div>';
-      }).join('') +
-      '</div>';
+function addNewService() {
+  var n = document.getElementById('nsName').value.trim();
+  var p = Number(document.getElementById('nsPrice').value);
+  if (!n || !p) return alert('Enter service name and price');
+  db.services.push({ id: 's' + Date.now(), name: n, price: p });
+  save();
+  draw();
+}
 
-    var cards = root.querySelectorAll('.event-card');
-    for (var i = 0; i < cards.length; i++) {
-      cards[i].addEventListener('click', function() {
-        state.selectedEventId = this.getAttribute('data-ev');
-        state.selectedPkgId = '';
-        state.customCart = [];
-        state.discount = 0;
-        state.view = 'builder';
-        render();
+function draw() {
+  var app = document.getElementById('app');
+  if (curTab === 'home') {
+    var html = '<h2 style="color:var(--gold)">Select Event Type</h2><p style="color:var(--muted);font-size:13px">Tap an event to choose packages or custom services.</p><div class="grid">';
+    db.events.forEach(function(e) {
+      html += '<div class="ev-card" onclick="openEvent(\'' + e.id + '\')"><div style="font-size:16px;font-weight:bold;color:var(--gold)">' + e.name + '</div><div style="font-size:12px;color:var(--muted);margin-top:6px">' + e.desc + '</div></div>';
+    });
+    html += '</div>';
+    app.innerHTML = html;
+  } else if (curTab === 'build') {
+    var ev = db.events.find(function(e) { return e.id === selEv; });
+    var pkgs = db.packages.filter(function(p) { return p.ev === selEv; });
+    var t = getTotals();
+
+    var h = '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><h2 style="color:var(--gold)">' + ev.name + '</h2><button type="button" class="btn btn-out btn-sm" onclick="goTab(\'home\')">Back to Events</button></div>';
+
+    h += '<div class="card"><strong style="color:var(--gold)">1. Ready-Made Packages</strong><div class="pkg-grid">';
+    pkgs.forEach(function(p) {
+      var isS = selPkg === p.id;
+      h += '<div class="pkg ' + (isS ? 'sel' : '') + '"><div style="font-weight:bold">' + p.name + '</div><div style="font-size:18px;font-weight:bold;color:var(--gold);margin:5px 0">' + rs(p.price) + '</div><div style="font-size:12px;color:var(--muted);margin-bottom:10px">' + p.items + '</div><button type="button" class="btn btn-sm ' + (isS ? 'btn-grn' : 'btn-out') + '" onclick="pickPkg(\'' + p.id + '\')">' + (isS ? 'Selected' : 'Select Package') + '</button></div>';
+    });
+    h += '</div></div>';
+
+    h += '<div class="card"><strong style="color:var(--gold)">2. Custom Services</strong>';
+    db.services.forEach(function(s) {
+      var found = cart.find(function(x) { return x.id === s.id; });
+      h += '<div class="row"><div><strong>' + s.name + '</strong><div style="font-size:12px;color:var(--gold)">' + rs(s.price) + '</div></div>';
+      if (found) {
+        h += '<div><button type="button" class="btn btn-sm btn-out" onclick="chgQty(\'' + s.id + '\',-1)">-</button> <strong style="margin:0 6px">' + found.qty + '</strong> <button type="button" class="btn btn-sm btn-out" onclick="chgQty(\'' + s.id + '\',1)">+</button></div>';
+      } else {
+        h += '<button type="button" class="btn btn-sm" onclick="addSrv(\'' + s.id + '\')">+ Add</button>';
+      }
+      h += '</div>';
+    });
+    h += '</div>';
+
+    h += '<div class="card"><strong style="color:var(--gold)">3. Customer &amp; Quotation Summary</strong>';
+    h += '<div class="fgrid">';
+    h += '<div><label>Customer Name</label><input value="' + cName + '" oninput="cName=this.value" placeholder="Name"></div>';
+    h += '<div><label>WhatsApp Phone</label><input value="' + cPhone + '" oninput="cPhone=this.value" placeholder="10-digit mobile"></div>';
+    h += '<div><label>Event Date</label><input type="date" value="' + eDate + '" onchange="eDate=this.value"></div>';
+    h += '<div><label>Venue</label><input value="' + eVenue + '" oninput="eVenue=this.value" placeholder="Location"></div>';
+    h += '</div>';
+
+    h += '<table><tr><th>Item</th><th>Qty</th><th>Amount</th></tr>';
+    if (t.pkgObj) h += '<tr><td>Package: ' + t.pkgObj.name + '</td><td>1</td><td>' + rs(t.pkgObj.price) + '</td></tr>';
+    cart.forEach(function(c) { h += '<tr><td>' + c.name + '</td><td>' + c.qty + '</td><td>' + rs(c.price * c.qty) + '</td></tr>'; });
+    h += '</table>';
+
+    h += '<div style="margin-top:12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">';
+    h += '<div style="width:150px"><label>Discount (Rs.)</label><input type="number" value="' + disc + '" onchange="disc=this.value;draw()"></div>';
+    h += '<div style="font-size:20px;font-weight:bold;color:var(--gold)">Total: ' + rs(t.grand) + '</div></div>';
+
+    h += '<div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap">';
+    h += '<button type="button" class="btn" onclick="saveQuote()">Save Quotation</button>';
+    h += '<button type="button" class="btn btn-grn" onclick="shareWA()">WhatsApp Share</button>';
+    h += '<button type="button" class="btn btn-out" onclick="printQuote()">Print / PDF</button>';
+    h += '</div></div>';
+
+    app.innerHTML = h;
+  } else if (curTab === 'quotes') {
+    var qh = '<div class="card"><strong style="color:var(--gold)">Saved Quotations (' + db.quotes.length + ')</strong>';
+    if (db.quotes.length === 0) qh += '<p style="color:var(--muted);font-size:13px;margin-top:8px">No saved quotations yet.</p>';
+    else {
+      qh += '<table><tr><th>No</th><th>Customer</th><th>Event</th><th>Total</th><th>Action</th></tr>';
+      db.quotes.forEach(function(q, i) {
+        qh += '<tr><td>' + q.no + '</td><td>' + q.cust + '</td><td>' + q.evName + '</td><td>' + rs(q.total) + '</td><td><button type="button" class="btn btn-sm btn-out" onclick="printQuote(db.quotes[' + i + '])">PDF</button> <button type="button" class="btn btn-sm btn-grn" onclick="shareWA(db.quotes[' + i + '])">WA</button> <button type="button" class="btn btn-sm btn-red" onclick="delQuote(' + i + ')">Del</button></td></tr>';
       });
+      qh += '</table>';
     }
+    qh += '</div>';
+    app.innerHTML = qh;
+  } else if (curTab === 'prices') {
+    var ph = '<div class="card"><strong style="color:var(--gold)">Edit Package Prices</strong><table><tr><th>Package</th><th>Price (Rs.)</th></tr>';
+    db.packages.forEach(function(p, i) {
+      ph += '<tr><td>' + p.name + '</td><td><input type="number" value="' + p.price + '" onchange="updatePkgPrice(' + i + ',this.value)" style="width:110px"></td></tr>';
+    });
+    ph += '</table></div>';
+
+    ph += '<div class="card"><strong style="color:var(--gold)">Edit / Add Service Prices</strong><div class="fgrid"><div><input id="nsName" placeholder="New Service Name"></div><div><input id="nsPrice" type="number" placeholder="Price"></div></div><button type="button" class="btn btn-sm" onclick="addNewService()">+ Add Service</button><table><tr><th>Service</th><th>Price (Rs.)</th></tr>';
+    db.services.forEach(function(s, i) {
+      ph += '<tr><td>' + s.name + '</td><td><input type="number" value="' + s.price + '" onchange="updateSrvPrice(' + i + ',this.value)" style="width:110px"></td></tr>';
+    });
+    ph += '</table></div>';
+    app.innerHTML = ph;
   }
+}
 
-  /* 2. EVENT BUILDER: PACKAGES + CUSTOM SERVICES + QUOTATION SUMMARY */
-  function renderBuilder(root) {
-    var evObj = db.events.find(function(e) { return e.id === state.selectedEventId; }) || db.events[0];
-    var evPackages = db.packages.filter(function(p) { return p.eventId === evObj.id; });
-    var chosenPkg = db.packages.find(function(p) { return p.id === state.selectedPkgId; });
-
-    var pkgTotal = chosenPkg ? Number(chosenPkg.price) : 0;
-    var customTotal = state.customCart.reduce(function(sum, item) { return sum + (item.price * item.qty); }, 0);
-    var discount = Number(state.discount || 0);
-    var grandTotal = Math.max(0, pkgTotal + customTotal - discount);
-
-    root.innerHTML =
-      '<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:8px;">' +
-        '<div><h2 class="section-title">' + evObj.icon + ' ' + evObj.name + '</h2><p class="section-sub" style="margin:0;">Select a package, add custom services, and generate quotation.</p></div>' +
-        '<button type="button" class="btn btn-outline btn-sm" id="backEventsBtn">&larr; Change Event</button>' +
-      '</div>' +
-
-      /* PACKAGES */
-      '<div class="card">' +
-        '<div class="card-head"><h3>1. Ready-Made Packages (Optional)</h3>' +
-        (chosenPkg ? '<button type="button" class="btn btn-sm btn-red" id="clearPkgBtn">Remove Package</button>' : '') +
-        '</div>' +
-        '<div class="pkg-grid">' +
-        evPackages.map(function(p) {
-          var isSel = p.id === state.selectedPkgId;
-          return '<div class="pkg-box ' + (isSel ? 'selected' : '') + '">' +
-            '<div>' +
-              '<div class="pkg-title">' + p.name + '</div>' +
-              '<div class="pkg-price">' + money(p.price) + '</div>' +
-              '<ul class="pkg-items">' + p.items.map(function(it) { return '<li>' + it + '</li>'; }).join('') + '</ul>' +
-            '</div>' +
-            '<button type="button" class="btn ' + (isSel ? 'btn-green' : 'btn-outline') + ' btn-sm selPkgBtn" data-id="' + p.id + '">' + (isSel ? 'Selected ✓' : 'Select Package') + '</button>' +
-          '</div>';
-        }).join('') +
-        '</div>' +
-      '</div>' +
-
-      /* CUSTOM SERVICES */
-      '<div class="card">' +
-        '<div class="card-head"><h3>2. Add Custom Services</h3></div>' +
-        db.services.map(function(s) {
-          var inCart = state.customCart.find(function(c) { return c.id === s.id; });
-          return '<div class="srv-row">' +
-            '<div><strong>' + s.name + '</strong><div style="font-size:12.5px; color:var(--gold);">' + money(s.price) + '</div></div>' +
-            (inCart ?
-              '<div style="display:flex; align-items:center; gap:6px;">' +
-                '<button type="button" class="btn btn-sm btn-outline decSrvBtn" data-id="' + s.id + '">-</button>' +
-                '<span style="font-weight:700; min-width:20px; text-align:center;">' + inCart.qty + '</span>' +
-                '<button type="button" class="btn btn-sm btn-outline incSrvBtn" data-id="' + s.id + '">+</button>' +
-              '</div>'
-            :
-              '<button type="button" class="btn btn-sm addSrvBtn" data-id="' + s.id + '">+ Add</button>'
-            ) +
-          '</div>';
-        }).join('') +
-      '</div>' +
-
-      /* SUMMARY & CUSTOMER DETAILS */
-      '<div class="card">' +
-        '<div class="card-head"><h3>3. Quotation Summary &amp; Customer Details</h3></div>' +
-        '<div class="form-grid" style="margin-bottom:14px;">' +
-          '<div><label>Customer Name *</label><input type="text" id="qCustName" value="' + state.custName + '" placeholder="Enter customer name"></div>' +
-          '<div><label>WhatsApp / Mobile Number *</label><input type="tel" id="qCustPhone" value="' + state.custPhone + '" placeholder="e.g. 9876543210"></div>' +
-          '<div><label>Event Date</label><input type="date" id="qDate" value="' + state.eventDate + '"></div>' +
-          '<div><label>Venue / Location</label><input type="text" id="qVenue" value="' + state.venue + '" placeholder="Hall or Home address"></div>' +
-        '</div>' +
-
-        '<table>' +
-          '<tr><th>Selected Item</th><th>Qty</th><th>Amount</th></tr>' +
-          (chosenPkg ? '<tr><td><strong>Package: ' + chosenPkg.name + '</strong></td><td>1</td><td>' + money(chosenPkg.price) + '</td></tr>' : '') +
-          state.customCart.map(function(c) {
-            return '<tr><td>' + c.name + '</td><td>' + c.qty + '</td><td>' + money(c.price * c.qty) + '</td></tr>';
-          }).join('') +
-          (!chosenPkg && state.customCart.length === 0 ? '<tr><td colspan="3" style="color:var(--muted);">No package or services selected yet.</td></tr>' : '') +
-        '</table>' +
-
-        '<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-top:14px; padding-top:12px; border-top:1px solid var(--line);">' +
-          '<div style="width:180px;"><label>Discount (₹)</label><input type="number" id="qDiscount" value="' + state.discount + '"></div>' +
-          '<div style="text-align:right;">' +
-            '<div style="font-size:12px; color:var(--muted);">Final Quotation Total</div>' +
-            '<div style="font-size:24px; font-weight:800; color:var(--gold);">' + money(grandTotal) + '</div>' +
-          '</div>' +
-        '</div>' +
-
-        '<div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:16px;">' +
-          '<button type="button" class="btn" id="saveQuoteActionBtn">💾 Save Quotation</button>' +
-          '<button type="button" class="btn btn-green" id="waShareActionBtn">💬 Share on WhatsApp</button>' +
-          '<button type="button" class="btn btn-outline" id="printPdfActionBtn">🖨️ Print / Save PDF</button>' +
-        '</div>' +
-      '</div>';
-
-    /* Bind Events */
-    document.getElementById('backEventsBtn').onclick = function() { switchView('home'); };
-    if (document.getElementById('clearPkgBtn')) {
-      document.getElementById('clearPkgBtn').onclick = function() { state.selectedPkgId = ''; render(); };
-    }
-
-    var pkgBtns = root.querySelectorAll('.selPkgBtn');
-    for (var p = 0; p < pkgBtns.length; p++) {
-      pkgBtns[p].onclick = function() {
-        state.selectedPkgId = this.getAttribute('data-id');
-        render();
-      };
-    }
-
-    var addBtns = root.querySelectorAll('.addSrvBtn');
-    for (var a = 0; a < addBtns.length; a++) {
-      addBtns[a].onclick = function() {
-        var id = this.getAttribute('data-id');
-        var srv = db.services.find(function(x) { return x.id === id; });
-        if (srv) state.customCart.push({ id: srv.id, name: srv.name, qty: 1, price: Number(srv.price) });
-        render();
-      };
-    }
-
-    var incBtns = root.querySelectorAll('.incSrvBtn');
-    for (var inc = 0; inc < incBtns.length; inc++) {
-      incBtns[inc].onclick = function() {
-      
+document.getElementById('statusBar').innerText = 'App Ready - Select an event below';
+draw();
+</script>
+</body>
+</html>
