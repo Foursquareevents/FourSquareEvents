@@ -1365,5 +1365,10 @@
     // Boot application
     window.addEventListener('DOMContentLoaded', initApp);
   </script>
+  <script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('/four-square-events/sw.js');
+  }
+  </script>
 </body>
 </html>
