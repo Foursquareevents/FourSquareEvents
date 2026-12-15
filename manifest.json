@@ -1,9 +1,12 @@
 {
+  "id": "/four-square-events/",
   "name": "Four Square Events",
   "short_name": "Four Square",
+  "description": "Four Square Events client package manager and instant quotation builder for Baby Shower, Birthday Party, and Baby Name Announcement events.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
+  "orientation": "portrait",
   "background_color": "#ffffff",
   "theme_color": "#4f46e5",
   "icons": [
