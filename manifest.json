@@ -1,0 +1,20 @@
+{
+  "id": "/",
+  "name": "Four Square Events",
+  "short_name": "Four Square",
+  "description": "Event Management & Custom Quotation App for Four Square Events",
+  "start_url": "/index.html",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b0b0e",
+  "theme_color": "#d8b56d",
+  "icons": [
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
