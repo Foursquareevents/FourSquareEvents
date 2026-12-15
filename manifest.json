@@ -1,8 +1,0 @@
-{
-  "name": "Four Square Events",
-  "short_name": "Four Square",
-  "start_url": "./index.html",
-  "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#4f46e5"
-}
