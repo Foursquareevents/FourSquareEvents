@@ -6,230 +6,93 @@
 <title>FOUR SQUARE EVENTS | Event Management System</title>
 <style>
   :root {
-    --bg: #0a0a0c;
-    --panel: #131317;
-    --panel-2: #1a1a20;
-    --gold: #d8b56d;
-    --gold-light: #f0d79c;
-    --gold-dark: #9e7d3b;
-    --text: #f5f2eb;
-    --muted: #9e988c;
-    --line: #2d2922;
-    --green: #2ecc71;
-    --red: #e74c3c;
-    --orange: #f39c12;
-    --blue: #3498db;
+    --bg: #0a0a0c; --panel: #131317; --panel-2: #1a1a20;
+    --gold: #d8b56d; --gold-dark: #9e7d3b;
+    --text: #f5f2eb; --muted: #9e988c; --line: #2d2922;
+    --green: #2ecc71; --red: #e74c3c; --orange: #f39c12; --blue: #3498db;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    line-height: 1.5;
-    overflow-x: hidden;
-  }
-  a { color: var(--gold); text-decoration: none; }
+  body { background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.5; overflow-x: hidden; }
   button, input, select, textarea { font-family: inherit; }
 
-  /* Login Screen */
-  #loginScreen {
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: radial-gradient(circle at top, #241f15 0%, #0a0a0c 60%);
-    padding: 20px;
-  }
-  .login-card {
-    background: var(--panel);
-    border: 1px solid var(--line);
-    border-radius: 16px;
-    padding: 36px 28px;
-    width: 100%;
-    max-width: 400px;
-    text-align: center;
-    box-shadow: 0 20px 50px rgba(0,0,0,0.7);
-  }
-  .fs-emblem {
-    width: 64px; height: 64px;
-    margin: 0 auto 14px;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 4px;
-    padding: 8px;
-    border: 2px solid var(--gold);
-    border-radius: 14px;
-  }
-  .fs-emblem span {
-    background: var(--gold);
-    border-radius: 3px;
-  }
-  .fs-emblem span:nth-child(2), .fs-emblem span:nth-child(3) {
-    background: transparent;
-    border: 1.5px solid var(--gold);
-  }
+  #loginScreen { min-height: 100vh; display: flex; align-items: center; justify-content: center; background: radial-gradient(circle at top, #241f15 0%, #0a0a0c 60%); padding: 20px; }
+  .login-card { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 36px 28px; width: 100%; max-width: 400px; text-align: center; box-shadow: 0 20px 50px rgba(0,0,0,0.7); }
+  .fs-emblem { width: 64px; height: 64px; margin: 0 auto 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 8px; border: 2px solid var(--gold); border-radius: 14px; }
+  .fs-emblem span { background: var(--gold); border-radius: 3px; }
+  .fs-emblem span:nth-child(2), .fs-emblem span:nth-child(3) { background: transparent; border: 1.5px solid var(--gold); }
   .login-card h1 { color: var(--gold); font-size: 22px; letter-spacing: 2px; margin-bottom: 4px; }
   .login-card p { color: var(--muted); font-size: 13px; margin-bottom: 24px; }
 
-  /* Layout */
   #appShell { display: none; min-height: 100vh; }
-  .sidebar {
-    position: fixed; top: 0; left: 0; bottom: 0;
-    width: 250px;
-    background: var(--panel);
-    border-right: 1px solid var(--line);
-    display: flex; flex-direction: column;
-    z-index: 100;
-    transition: transform 0.25s ease;
-  }
-  .brand-box {
-    padding: 18px 20px;
-    border-bottom: 1px solid var(--line);
-    display: flex; align-items: center; gap: 12px;
-  }
-  .brand-mini {
-    width: 36px; height: 36px;
-    display: grid; grid-template-columns: 1fr 1fr; gap: 2px; padding: 5px;
-    border: 1.5px solid var(--gold); border-radius: 8px; flex-shrink: 0;
-  }
+  .sidebar { position: fixed; top: 0; left: 0; bottom: 0; width: 250px; background: var(--panel); border-right: 1px solid var(--line); display: flex; flex-direction: column; z-index: 100; transition: transform 0.25s ease; }
+  .brand-box { padding: 18px 20px; border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 12px; }
+  .brand-mini { width: 36px; height: 36px; display: grid; grid-template-columns: 1fr 1fr; gap: 2px; padding: 5px; border: 1.5px solid var(--gold); border-radius: 8px; flex-shrink: 0; }
   .brand-mini span { background: var(--gold); border-radius: 1.5px; }
   .brand-mini span:nth-child(2), .brand-mini span:nth-child(3) { background: transparent; border: 1px solid var(--gold); }
   .brand-title { font-weight: 800; font-size: 14px; color: var(--gold); letter-spacing: 1px; }
   .brand-role { font-size: 11px; color: var(--muted); text-transform: uppercase; }
 
   .nav-list { flex: 1; overflow-y: auto; padding: 12px 10px; }
-  .nav-item {
-    display: flex; align-items: center; gap: 10px;
-    padding: 10px 14px;
-    border-radius: 10px;
-    color: var(--muted);
-    font-size: 13.5px;
-    font-weight: 500;
-    cursor: pointer;
-    margin-bottom: 4px;
-    transition: all 0.15s;
-  }
+  .nav-item { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 10px; color: var(--muted); font-size: 13.5px; font-weight: 500; cursor: pointer; margin-bottom: 4px; }
   .nav-item:hover { background: var(--panel-2); color: var(--text); }
   .nav-item.active { background: rgba(216,181,109,0.14); color: var(--gold); font-weight: 700; border-left: 3px solid var(--gold); }
   .sidebar-footer { padding: 14px; border-top: 1px solid var(--line); }
 
   .main-wrap { margin-left: 250px; min-height: 100vh; display: flex; flex-direction: column; }
-  .topbar {
-    position: sticky; top: 0; z-index: 50;
-    background: rgba(10,10,12,0.9);
-    backdrop-filter: blur(10px);
-    border-bottom: 1px solid var(--line);
-    padding: 14px 24px;
-    display: flex; justify-content: space-between; align-items: center;
-  }
+  .topbar { position: sticky; top: 0; z-index: 50; background: rgba(10,10,12,0.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); padding: 14px 24px; display: flex; justify-content: space-between; align-items: center; }
   .menu-btn { display: none; background: var(--panel-2); border: 1px solid var(--line); color: var(--gold); padding: 7px 12px; border-radius: 8px; cursor: pointer; font-size: 18px; }
   .page-title { font-size: 18px; font-weight: 700; color: var(--gold); }
   .content { padding: 24px; max-width: 1350px; width: 100%; margin: 0 auto; }
 
-  /* UI Elements */
-  .btn {
-    background: var(--gold); color: #141008;
-    border: 1px solid var(--gold);
-    padding: 9px 16px; border-radius: 9px;
-    font-weight: 700; font-size: 13px; cursor: pointer;
-    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-    transition: 0.15s;
-  }
+  .btn { background: var(--gold); color: #141008; border: 1px solid var(--gold); padding: 9px 16px; border-radius: 9px; font-weight: 700; font-size: 13px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
   .btn:hover { filter: brightness(1.08); }
   .btn-outline { background: transparent; color: var(--gold); }
   .btn-danger { background: rgba(231,76,60,0.15); color: #ff6b5b; border-color: #e74c3c; }
   .btn-success { background: rgba(46,204,113,0.15); color: #2ecc71; border-color: #2ecc71; }
   .btn-sm { padding: 5px 10px; font-size: 12px; border-radius: 7px; }
 
-  .card {
-    background: var(--panel);
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    padding: 18px;
-    margin-bottom: 18px;
-  }
-  .card-header {
-    display: flex; justify-content: space-between; align-items: center;
-    margin-bottom: 14px; gap: 10px; flex-wrap: wrap;
-  }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px; margin-bottom: 18px; }
+  .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; gap: 10px; flex-wrap: wrap; }
   .card-title { font-size: 15px; font-weight: 700; color: var(--gold); }
 
   .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 20px; }
   .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
   .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 18px; }
 
-  .stat-card {
-    background: linear-gradient(145deg, #16161b, #101013);
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    padding: 16px;
-  }
+  .stat-card { background: linear-gradient(145deg, #16161b, #101013); border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
   .stat-label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
   .stat-val { font-size: 24px; font-weight: 800; color: var(--text); margin-top: 6px; }
   .stat-sub { font-size: 11.5px; color: var(--gold); margin-top: 4px; }
 
   .form-group { margin-bottom: 12px; text-align: left; }
   .form-group label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 5px; }
-  input, select, textarea {
-    width: 100%;
-    background: var(--panel-2);
-    border: 1px solid var(--line);
-    color: var(--text);
-    padding: 9px 12px;
-    border-radius: 9px;
-    font-size: 13.5px;
-    outline: none;
-  }
+  input, select, textarea { width: 100%; background: var(--panel-2); border: 1px solid var(--line); color: var(--text); padding: 9px 12px; border-radius: 9px; font-size: 13.5px; outline: none; }
   input:focus, select:focus, textarea:focus { border-color: var(--gold); }
 
   .table-wrap { overflow-x: auto; }
   table { width: 100%; border-collapse: collapse; font-size: 13px; }
   th, td { padding: 11px 12px; text-align: left; border-bottom: 1px solid var(--line); }
   th { color: var(--gold); font-weight: 700; background: var(--panel-2); white-space: nowrap; }
-  tr:hover td { background: rgba(255,255,255,0.02); }
 
-  .badge {
-    display: inline-block; padding: 3px 9px; border-radius: 20px;
-    font-size: 11px; font-weight: 700; text-transform: uppercase;
-  }
+  .badge { display: inline-block; padding: 3px 9px; border-radius: 20px; font-size: 11px; font-weight: 700; text-transform: uppercase; }
   .badge-gold { background: rgba(216,181,109,0.18); color: var(--gold); }
   .badge-green { background: rgba(46,204,113,0.18); color: #2ecc71; }
   .badge-orange { background: rgba(243,156,18,0.18); color: #f39c12; }
-  .badge-red { background: rgba(231,76,60,0.18); color: #ff6b5b; }
   .badge-blue { background: rgba(52,152,219,0.18); color: #5dade2; }
 
-  .alert {
-    padding: 12px 14px; border-radius: 10px; font-size: 13px; margin-bottom: 14px;
-    border-left: 4px solid var(--gold); background: rgba(216,181,109,0.1);
-  }
+  .alert { padding: 12px 14px; border-radius: 10px; font-size: 13px; margin-bottom: 14px; border-left: 4px solid var(--gold); background: rgba(216,181,109,0.1); }
   .alert-warn { border-left-color: var(--red); background: rgba(231,76,60,0.12); color: #ff8a7e; }
   .alert-ok { border-left-color: var(--green); background: rgba(46,204,113,0.12); color: #6be89e; }
 
-  /* Modal */
-  .modal-backdrop {
-    position: fixed; inset: 0; background: rgba(0,0,0,0.8);
-    display: none; align-items: center; justify-content: center;
-    z-index: 200; padding: 16px;
-  }
-  .modal-box {
-    background: var(--panel); border: 1px solid var(--gold-dark);
-    border-radius: 16px; max-width: 780px; width: 100%;
-    max-height: 90vh; overflow-y: auto; padding: 22px;
-  }
+  .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.8); display: none; align-items: center; justify-content: center; z-index: 200; padding: 16px; }
+  .modal-box { background: var(--panel); border: 1px solid var(--gold-dark); border-radius: 16px; max-width: 780px; width: 100%; max-height: 90vh; overflow-y: auto; padding: 22px; }
 
-  /* Printable Quotation / Receipt */
   #printArea { display: none; }
   @media print {
     body * { visibility: hidden; }
     #printArea, #printArea * { visibility: visible; }
-    #printArea {
-      display: block !important;
-      position: absolute; left: 0; top: 0; width: 100%;
-      background: #fff !important; color: #111 !important;
-      padding: 20px;
-    }
+    #printArea { display: block !important; position: absolute; left: 0; top: 0; width: 100%; background: #fff !important; color: #111 !important; padding: 20px; }
   }
-
   @media (max-width: 860px) {
     .sidebar { transform: translateX(-100%); }
     .sidebar.open { transform: translateX(0); }
@@ -240,28 +103,27 @@
 </head>
 <body>
 
-<!-- LOGIN SCREEN -->
 <div id="loginScreen">
   <div class="login-card">
     <div class="fs-emblem"><span></span><span></span><span></span><span></span></div>
     <h1>FOUR SQUARE EVENTS</h1>
-    <p>Event Management & Custom Package Builder</p>
+    <p>Event Management &amp; Custom Package Builder</p>
     <div class="form-group">
       <label>Select Role / Username</label>
-      <select id="loginRole">
+      <select id="loginRole" onchange="document.getElementById('loginPin').value = this.value==='admin'?'1234':'1111'">
         <option value="admin">Admin (Full Access)</option>
-        <option value="staff">Staff (Sales & Custom Packages)</option>
+        <option value="staff">Staff (Sales &amp; Custom Packages)</option>
       </select>
     </div>
     <div class="form-group">
       <label>PIN Code (Admin: 1234 | Staff: 1111)</label>
       <input type="password" id="loginPin" placeholder="Enter PIN" value="1234">
     </div>
-    <button class="btn" style="width:100%; margin-top:8px;" onclick="handleLogin()">Login to Workspace</button>
+    <button type="button" class="btn" style="width:100%; margin-top:8px;" onclick="handleLogin()">Login to Workspace</button>
+    <div id="loginMsg" style="color:#ff8a7e; font-size:12px; margin-top:10px;"></div>
   </div>
 </div>
 
-<!-- APP SHELL -->
 <div id="appShell">
   <aside class="sidebar" id="sidebar">
     <div class="brand-box">
@@ -273,36 +135,32 @@
     </div>
     <div class="nav-list" id="navMenu"></div>
     <div class="sidebar-footer">
-      <button class="btn btn-outline" style="width:100%;" onclick="logout()">Logout</button>
+      <button type="button" class="btn btn-outline" style="width:100%;" onclick="logout()">Logout</button>
     </div>
   </aside>
 
   <div class="main-wrap">
     <header class="topbar">
       <div style="display:flex; align-items:center; gap:12px;">
-        <button class="menu-btn" onclick="toggleSidebar()">☰</button>
+        <button type="button" class="menu-btn" onclick="toggleSidebar()">&#9776;</button>
         <div class="page-title" id="pageHeading">Dashboard</div>
       </div>
       <div style="display:flex; gap:8px; align-items:center;">
         <span class="badge badge-gold" id="topUserTag">ADMIN</span>
-        <button class="btn btn-sm" onclick="navigate('builder')">+ Custom Package</button>
+        <button type="button" class="btn btn-sm" onclick="navigate('builder')">+ Custom Package</button>
       </div>
     </header>
     <main class="content" id="mainContent"></main>
   </div>
 </div>
 
-<!-- MODAL -->
 <div class="modal-backdrop" id="modalBackdrop" onclick="if(event.target===this) closeModal()">
   <div class="modal-box" id="modalContent"></div>
 </div>
-
-<!-- PRINTABLE DOCUMENT CONTAINER -->
 <div id="printArea"></div>
 
 <script>
-/* ================= DATA & STATE ================= */
-const STORAGE_KEY = 'fse_erp_v1';
+const STORAGE_KEY = 'fse_erp_v2';
 
 const defaultData = {
   settings: {
@@ -310,18 +168,10 @@ const defaultData = {
     phone: '+91 98765 43210',
     email: 'hello@foursquareevents.in',
     address: 'Dindigul, Tamil Nadu, India',
-    upi: 'foursquareevents@upi',
     gstEnabled: false,
     gstRate: 18,
     gstin: '',
-    globalTerms: '1. 50% advance payment is required to confirm the event booking.\n2. Balance 50% must be settled before event completion.\n3. Venue permissions and power supply must be arranged by the client.\n4. Quotation validity is 15 days from issue date.',
-    eventTerms: {
-      'Baby Shower': 'Traditional floral items are subject to seasonal availability.',
-      'Birthday Event': 'Cake customization must be finalized 3 days prior to the event.',
-      'Naming Ceremony': 'Stage setup requires 3 hours prior access to the hall.',
-      'Shop Opening': 'Early morning ribbon-cutting decor starts 4 hours before Muhurtham.',
-      'House Warming': 'Entrance floral & banana tree decor included as per selected tier.'
-    }
+    globalTerms: '1. 50% advance payment is required to confirm the event booking.\n2. Balance 50% must be settled before event completion.\n3. Quotation validity is 15 days from issue date.'
   },
   categories: [
     { id: 'cat1', name: 'Baby Shower', active: true },
@@ -331,24 +181,22 @@ const defaultData = {
     { id: 'cat5', name: 'House Warming', active: true }
   ],
   services: [
-    { id: 'srv1', name: 'Premium Backdrop & Arch Decor', cat: 'Stage Decoration', sell: 12000, cost: 6500, unit: 'Setup', desc: 'Customized theme backdrop with pastel balloons & LED warm lights' },
-    { id: 'srv2', name: 'Organic Balloon Garland (15 ft)', cat: 'Balloon Decoration', sell: 4500, cost: 2000, unit: 'Setup', desc: 'Metallic & matte double-stuffed balloon garland' },
-    { id: 'srv3', name: 'Candid Photography (4 Hours)', cat: 'Photography', sell: 8500, cost: 4500, unit: 'Session', desc: 'High-res edited photos delivered via cloud gallery' },
-    { id: 'srv4', name: 'Traditional & Highlight Videography', cat: 'Videography', sell: 10000, cost: 5500, unit: 'Session', desc: 'Full event coverage + 3 min cinematic reel' },
-    { id: 'srv5', name: '2-Tier Custom Theme Cake (3 Kg)', cat: 'Birthday Cake', sell: 4200, cost: 2400, unit: '3 Kg', desc: 'Fresh cream/fondant custom name topper cake' },
-    { id: 'srv6', name: 'Welcome Board & Easel Stand', cat: 'Invitation Cards', sell: 1500, cost: 600, unit: 'Piece', desc: 'Printed sunboard welcome signage with floral touch' },
-    { id: 'srv7', name: 'Cold Pyro & Fog Entry (4 Shots)', cat: 'Special Effects', sell: 3500, cost: 1600, unit: 'Pack', desc: 'Smokeless indoor cold fire fountains for grand entry' },
-    { id: 'srv8', name: 'Compact DJ & 2 Top Speakers', cat: 'DJ and Sound', sell: 6000, cost: 3000, unit: 'Event', desc: 'Sound system with cordless mic and playlist support' },
-    { id: 'srv9', name: 'Return Gift Hampers (25 Pax)', cat: 'Return Gifts', sell: 5000, cost: 2800, unit: '25 Nos', desc: 'Curated eco-friendly return gift bags with thank you tag' },
-    { id: 'srv10', name: 'LED Par Lights & Warm Wash (8 Nos)', cat: 'Lighting', sell: 3000, cost: 1200, unit: 'Set', desc: 'Ambient stage & hall uplighting' }
+    { id: 'srv1', name: 'Premium Backdrop & Arch Decor', cat: 'Stage Decoration', sell: 12000, cost: 6500, unit: 'Setup', desc: 'Customized theme backdrop with balloons & LED lights' },
+    { id: 'srv2', name: 'Organic Balloon Garland (15 ft)', cat: 'Balloon Decoration', sell: 4500, cost: 2000, unit: 'Setup', desc: 'Metallic & matte balloon garland' },
+    { id: 'srv3', name: 'Candid Photography (4 Hours)', cat: 'Photography', sell: 8500, cost: 4500, unit: 'Session', desc: 'Edited photos via cloud gallery' },
+    { id: 'srv4', name: 'Traditional & Highlight Videography', cat: 'Videography', sell: 10000, cost: 5500, unit: 'Session', desc: 'Full event coverage + highlight reel' },
+    { id: 'srv5', name: '2-Tier Custom Theme Cake (3 Kg)', cat: 'Birthday Cake', sell: 4200, cost: 2400, unit: '3 Kg', desc: 'Custom name topper theme cake' },
+    { id: 'srv6', name: 'Welcome Board & Easel Stand', cat: 'Invitation Cards', sell: 1500, cost: 600, unit: 'Piece', desc: 'Printed welcome signage with stand' },
+    { id: 'srv7', name: 'Cold Pyro & Fog Entry (4 Shots)', cat: 'Special Effects', sell: 3500, cost: 1600, unit: 'Pack', desc: 'Indoor cold fire fountains for grand entry' },
+    { id: 'srv8', name: 'Compact DJ & 2 Top Speakers', cat: 'DJ and Sound', sell: 6000, cost: 3000, unit: 'Event', desc: 'Sound system with cordless mic' }
   ],
   packages: [
     { id: 'pkg1', name: 'Basic Celebration Package', eventCat: 'Birthday Event', serviceIds: ['srv2', 'srv6', 'srv5'], price: 9500, desc: 'Ideal for home birthdays & intimate gatherings' },
-    { id: 'pkg2', name: 'Standard Baby Shower Package', eventCat: 'Baby Shower', serviceIds: ['srv1', 'srv3', 'srv6', 'srv10'], price: 23500, desc: 'Complete stage, photography & ambient lighting' },
-    { id: 'pkg3', name: 'Premium Grand Event Package', eventCat: 'Naming Ceremony', serviceIds: ['srv1', 'srv3', 'srv4', 'srv7', 'srv8', 'srv10'], price: 41000, desc: 'All-inclusive grand celebration setup' }
+    { id: 'pkg2', name: 'Standard Baby Shower Package', eventCat: 'Baby Shower', serviceIds: ['srv1', 'srv3', 'srv6'], price: 20500, desc: 'Stage decor, photography & welcome board' },
+    { id: 'pkg3', name: 'Premium Grand Event Package', eventCat: 'Naming Ceremony', serviceIds: ['srv1', 'srv3', 'srv4', 'srv7', 'srv8'], price: 38000, desc: 'All-inclusive grand celebration setup' }
   ],
   customers: [
-    { id: 'cust1', name: 'Karthik Raja', phone: '9876543210', email: 'karthik@example.com', address: 'Thadikombu Road, Dindigul', notes: 'Prefers gold & white theme' }
+    { id: 'cust1', name: 'Karthik Raja', phone: '9876543210', address: 'Dindigul', notes: 'Sample customer' }
   ],
   quotations: [],
   bookings: [],
@@ -357,40 +205,51 @@ const defaultData = {
   quoteCounter: 1
 };
 
-let db = JSON.parse(localStorage.getItem(STORAGE_KEY)) || defaultData;
+function loadSafeDB() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    if (!raw) return JSON.parse(JSON.stringify(defaultData));
+    return {
+      ...defaultData,
+      ...raw,
+      settings: { ...defaultData.settings, ...(raw.settings || {}) },
+      categories: Array.isArray(raw.categories) ? raw.categories : defaultData.categories,
+      services: Array.isArray(raw.services) ? raw.services : defaultData.services,
+      packages: Array.isArray(raw.packages) ? raw.packages : defaultData.packages,
+      customers: Array.isArray(raw.customers) ? raw.customers : defaultData.customers,
+      quotations: Array.isArray(raw.quotations) ? raw.quotations : [],
+      bookings: Array.isArray(raw.bookings) ? raw.bookings : [],
+      payments: Array.isArray(raw.payments) ? raw.payments : [],
+      expenses: Array.isArray(raw.expenses) ? raw.expenses : [],
+      quoteCounter: Number(raw.quoteCounter || 1)
+    };
+  } catch (e) {
+    return JSON.parse(JSON.stringify(defaultData));
+  }
+}
+
+let db = loadSafeDB();
 function saveDB() { localStorage.setItem(STORAGE_KEY, JSON.stringify(db)); }
 
-let currentUser = null; // 'admin' or 'staff'
+let currentUser = null;
 let currentPage = 'dashboard';
+let builderCart = { customerId: '', eventCategory: 'Baby Shower', eventDate: '', venue: '', budget: '', discount: 0, notes: '', items: [] };
 
-/* Cart state for Custom Your Package */
-let builderCart = {
-  customerId: '',
-  eventCategory: 'Baby Shower',
-  eventDate: '',
-  eventTime: '10:30 AM',
-  venue: '',
-  budget: '',
-  discount: 0,
-  notes: '',
-  items: [] // { serviceId, name, qty, unitPrice, costPrice }
-};
-
-/* ================= HELPERS ================= */
 const fmtMoney = n => '₹' + Number(n || 0).toLocaleString('en-IN');
 const fmtDate = d => {
   if (!d) return '-';
-  const parts = d.split('-');
-  return parts.length === 3 ? `${parts[2]}-${parts[1]}-${parts[0]}` : d;
+  const p = String(d).split('-');
+  return p.length === 3 ? `${p[2]}-${p[1]}-${p[0]}` : d;
 };
 const uid = p => p + '_' + Math.random().toString(36).slice(2, 8);
 const isAdmin = () => currentUser === 'admin';
 
-/* ================= AUTH & NAVIGATION ================= */
 function handleLogin() {
   const role = document.getElementById('loginRole').value;
-  const pin = document.getElementById('loginPin').value;
+  const pin = String(document.getElementById('loginPin').value).trim();
+  const msgEl = document.getElementById('loginMsg');
   if ((role === 'admin' && pin === '1234') || (role === 'staff' && pin === '1111')) {
+    msgEl.innerText = '';
     currentUser = role;
     document.getElementById('loginScreen').style.display = 'none';
     document.getElementById('appShell').style.display = 'block';
@@ -399,7 +258,7 @@ function handleLogin() {
     renderNav();
     navigate('dashboard');
   } else {
-    alert('Invalid PIN! Use 1234 for Admin or 1111 for Staff.');
+    msgEl.innerText = 'Invalid PIN! Use 1234 for Admin or 1111 for Staff.';
   }
 }
 
@@ -409,42 +268,35 @@ function logout() {
   document.getElementById('loginScreen').style.display = 'flex';
 }
 
-function toggleSidebar() {
-  document.getElementById('sidebar').classList.toggle('open');
-}
+function toggleSidebar() { document.getElementById('sidebar').classList.toggle('open'); }
 
 const navItems = [
-  { id: 'dashboard', label: 'Dashboard', icon: '📊', adminOnly: false },
-  { id: 'builder', label: 'Custom Your Package', icon: '🛒', adminOnly: false },
-  { id: 'catalogue', label: 'Service Catalogue', icon: '✨', adminOnly: false },
-  { id: 'packages', label: 'Packages', icon: '🎁', adminOnly: false },
-  { id: 'quotations', label: 'Quotations', icon: '📄', adminOnly: false },
-  { id: 'bookings', label: 'Bookings & Calendar', icon: '📅', adminOnly: false },
-  { id: 'customers', label: 'Customers (CRM)', icon: '👥', adminOnly: false },
-  { id: 'payments', label: 'Payments', icon: '💳', adminOnly: true },
-  { id: 'expenses', label: 'Expenses & P&L', icon: '📈', adminOnly: true },
-  { id: 'settings', label: 'Settings & Backup', icon: '⚙️', adminOnly: true }
+  { id: 'dashboard', label: 'Dashboard', adminOnly: false },
+  { id: 'builder', label: 'Custom Your Package', adminOnly: false },
+  { id: 'catalogue', label: 'Service Catalogue', adminOnly: false },
+  { id: 'packages', label: 'Packages', adminOnly: false },
+  { id: 'quotations', label: 'Quotations', adminOnly: false },
+  { id: 'bookings', label: 'Bookings', adminOnly: false },
+  { id: 'customers', label: 'Customers', adminOnly: false },
+  { id: 'payments', label: 'Payments', adminOnly: true },
+  { id: 'expenses', label: 'Expenses & P&L', adminOnly: true },
+  { id: 'settings', label: 'Settings & Backup', adminOnly: true }
 ];
 
 function renderNav() {
   const list = document.getElementById('navMenu');
-  list.innerHTML = navItems
-    .filter(item => !item.adminOnly || isAdmin())
-    .map(item => `
-      <div class="nav-item ${currentPage === item.id ? 'active' : ''}" onclick="navigate('${item.id}')">
-        <span>${item.icon}</span><span>${item.label}</span>
-      </div>
-    `).join('');
+  list.innerHTML = navItems.filter(i => !i.adminOnly || isAdmin()).map(i => `
+    <div class="nav-item ${currentPage===i.id?'active':''}" onclick="navigate('${i.id}')"><span>${i.label}</span></div>
+  `).join('');
 }
 
 function navigate(page) {
   currentPage = page;
   document.getElementById('sidebar').classList.remove('open');
   renderNav();
-  const titleObj = navItems.find(n => n.id === page);
-  document.getElementById('pageHeading').innerText = titleObj ? titleObj.label : 'Dashboard';
+  const t = navItems.find(n => n.id === page);
+  document.getElementById('pageHeading').innerText = t ? t.label : 'Dashboard';
   const main = document.getElementById('mainContent');
-
   if (page === 'dashboard') renderDashboard(main);
   else if (page === 'builder') renderBuilder(main);
   else if (page === 'catalogue') renderCatalogue(main);
@@ -457,21 +309,29 @@ function navigate(page) {
   else if (page === 'settings') renderSettings(main);
 }
 
-/* ================= 1. DASHBOARD ================= */
 function renderDashboard(el) {
-  const totalQuotes = db.quotations.length;
   const pendingApproval = db.quotations.filter(q => q.status === 'Admin Approval Pending').length;
   const confirmedBookings = db.bookings.filter(b => b.status === 'Confirmed').length;
-  const upcomingEvents = db.bookings.filter(b => b.status !== 'Cancelled' && b.status !== 'Completed');
-
-  const totalBookingVal = db.bookings.filter(b => b.status !== 'Cancelled').reduce((s, b) => s + Number(b.finalAmount || 0), 0);
-  const totalReceived = db.payments.reduce((s, p) => s + Number(p.amount || 0), 0);
-  const pendingBalance = Math.max(0, totalBookingVal - totalReceived);
-  const totalExpenses = db.expenses.reduce((s, e) => s + Number(e.amount || 0), 0);
-  const actualProfit = totalReceived - totalExpenses;
+  const upcoming = db.bookings.filter(b => b.status !== 'Cancelled' && b.status !== 'Completed');
+  const bookingSum = db.bookings.filter(b => b.status !== 'Cancelled').reduce((s, b) => s + Number(b.finalAmount || 0), 0);
+  const receivedSum = db.payments.reduce((s, p) => s + Number(p.amount || 0), 0);
+  const expenseSum = db.expenses.reduce((s, e) => s + Number(e.amount || 0), 0);
 
   el.innerHTML = `
     <div class="grid-4">
-      <div class="stat-card">
-        <div class="stat-label">Total Quotations</div>
-        <div class="stat-val">${totalQuotes}<
+      <div class="stat-card"><div class="stat-label">Total Quotations</div><div class="stat-val">${db.quotations.length}</div><div class="stat-sub">${pendingApproval} Pending Approval</div></div>
+      <div class="stat-card"><div class="stat-label">Confirmed Bookings</div><div class="stat-val">${confirmedBookings}</div><div class="stat-sub">${upcoming.length} Active Events</div></div>
+      ${isAdmin() ? `
+        <div class="stat-card"><div class="stat-label">Revenue Received</div><div class="stat-val" style="color:var(--green)">${fmtMoney(receivedSum)}</div><div class="stat-sub">Pending Balance: ${fmtMoney(Math.max(0, bookingSum - receivedSum))}</div></div>
+        <div class="stat-card"><div class="stat-label">Net Cash Profit</div><div class="stat-val" style="color:var(--gold)">${fmtMoney(receivedSum - expenseSum)}</div><div class="stat-sub">Expenses: ${fmtMoney(expenseSum)}</div></div>
+      ` : `
+        <div class="stat-card"><div class="stat-label">Services</div><div class="stat-val">${db.services.length}</div><div class="stat-sub">Catalogue Items</div></div>
+        <div class="stat-card"><div class="stat-label">Customers</div><div class="stat-val">${db.customers.length}</div><div class="stat-sub">Saved Profiles</div></div>
+      `}
+    </div>
+    <div class="card">
+      <div class="card-header"><span class="card-title">Quick Actions</span></div>
+      <div style="display:flex; flex-wrap:wrap; gap:10px;">
+        <button type="button" class="btn" onclick="navigate('builder')">+ Custom Your Package</button>
+        <button type="button" class="btn btn-outline" onclick="navigate('customers')">+ Add Customer</button>
+        <butto
